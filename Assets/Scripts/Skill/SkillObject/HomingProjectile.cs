@@ -25,6 +25,7 @@ public class HomingProjectile:Projectile
         {
             if (damageInfo.caster.TeamID == health.TeamID)
                 return;
+            damageInfo.knockBackDirection = transform.forward;
             health.TakeDamage(damageInfo);
             Explode();
             StartCoroutine(DestroyCoroutine());

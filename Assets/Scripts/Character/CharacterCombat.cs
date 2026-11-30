@@ -86,7 +86,7 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
         if (activeSkill==null&& skill.CanUse(transform.position,target))
         {
             activeSkill = skill;
-            activeSkill.SetCastData(new SkillCastData(this, targetCastPosition,projectileOrigin.position, target));
+            activeSkill.StandBy(new SkillCastData(this, targetCastPosition,projectileOrigin.position, target));
             activeSkill.OnSkillFinish += FinishCurrentSkill;
 
             Vector3 direction = targetCastPosition - transform.position;

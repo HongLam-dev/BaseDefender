@@ -21,9 +21,8 @@ MonoBehaviour:
   baseCooldown: 4.5
   castRange: 10
   speedMultiplier: 0
-  isSkillshot: 1
-  isHealingSkill: 0
-  icon: {fileID: 0}
+  isBuffSkill: 0
+  icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
   config:
     penetrateObjects: 1
     explodeRadius: 0

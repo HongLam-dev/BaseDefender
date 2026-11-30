@@ -61,13 +61,13 @@ public class SkillRuntime
     public void Finish()
     {
         timer = 0;
-        currentStage = -1;
-        cooldownRemaining = skillData.BaseCooldown;
+        currentStage = -1; 
         OnSkillFinish?.Invoke();
     }
 
-    public void SetCastData(SkillCastData castData)
+    public void StandBy(SkillCastData castData)
     {
         this.currentCastData = castData;
+        cooldownRemaining = skillData.BaseCooldown;
     }
 }

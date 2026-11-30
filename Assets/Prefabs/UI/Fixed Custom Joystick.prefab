@@ -172,7 +172,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.000031114, y: -0.00000071526}
-  m_SizeDelta: {x: 101.803, y: 90.6788}
+  m_SizeDelta: {x: 85, y: 85}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8406607128492917330
 CanvasRenderer:
@@ -246,8 +246,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.000031114, y: -0.00000071526}
-  m_SizeDelta: {x: 101.803, y: 90.6788}
+  m_AnchoredPosition: {x: 0.000029206, y: -0.0000023246}
+  m_SizeDelta: {x: 96.7472, y: 99.5951}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1235383260385921951
 CanvasRenderer:
@@ -386,6 +386,7 @@ MonoBehaviour:
   snapY: 0
   background: {fileID: 4025268193090795913}
   handle: {fileID: 9012192464687101668}
+  tapThreshold: 0.3
 --- !u!114 &1482552103511055726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -400,3 +401,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SkillSlot
   icon: {fileID: 6687696557679227581}
   cooldown: {fileID: 4608139887079477694}
+  cooldownTxt: {fileID: 8378513464957483514}

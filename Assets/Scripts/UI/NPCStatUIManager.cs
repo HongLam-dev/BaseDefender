@@ -30,7 +30,7 @@ public class NPCStatUIManager : MonoBehaviour
     {
         foreach (Health health in FindObjectsByType<Health>(FindObjectsInactive.Include,FindObjectsSortMode.None))
         {
-            if (!health.GetComponent<PlayerController>())
+            if (!health.CompareTag("Player"))
                 RegisterHealth(health);
         }
     }

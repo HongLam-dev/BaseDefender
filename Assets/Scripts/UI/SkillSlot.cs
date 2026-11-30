@@ -18,9 +18,9 @@ public class SkillSlot : MonoBehaviour
         { 
             cooldownTxt.gameObject.SetActive(false);
             return;
-
         }
-        cooldownTxt.text = ((int)currentCooldown).ToString();
+        cooldownTxt.gameObject.SetActive(true);
+        cooldownTxt.text = ((int)currentCooldown+1).ToString();
     }
 
     public void SetSkill(Sprite icon)

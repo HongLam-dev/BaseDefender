@@ -20,19 +20,17 @@ public abstract class SkillBase : ScriptableObject
     [SerializeField] protected float castRange = 5.0f;
 
     [SerializeField] private float speedMultiplier = 0;
-    [SerializeField] private bool isSkillshot = true;
-    [SerializeField] private bool isHealingSkill = false;
+    [SerializeField] private bool isBuffSkill = false;
 
     [SerializeField] private Sprite icon;
 
     public Sprite Icon=>icon;
-    public bool IsHealingSkill => isHealingSkill;
+    public bool IsBuffSkill => isBuffSkill;
     public float BaseCooldown => baseCooldown;
     public float CastRange => castRange;
     public float[] Stages => stages;
     public float SpeedMultiplier => speedMultiplier;
     public string Animation => animation;
-    public bool IsSkillSHot => isSkillshot;
 
     protected abstract int CalculateDamage(int atk);
 
@@ -45,12 +43,12 @@ public abstract class SkillBase : ScriptableObject
         return true;
     }
 
-    protected virtual DamageInfo CalculateDamgeInfo(SkillCastData castData)
+    protected virtual DamageInfo CalculateDamgeInfo(SkillCastData castData,Vector3 hitDirection)
     {
         return new DamageInfo(castData.caster,
             CalculateDamage(castData.caster.Atk), 
             force+castData.caster.KnockBackForce,
-            castData.targetPosition- castData.caster.CasterTransform.position,stunTime
+            hitDirection, stunTime
             );
     }
 

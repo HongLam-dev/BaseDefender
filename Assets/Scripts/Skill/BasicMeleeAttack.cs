@@ -14,8 +14,9 @@ class BasicMeleeAttack : SkillBase
             if (health)
             {
                 Vector3 hitDirection = collider.transform.position - castData.caster.CasterTransform.position;
-                if (Vector3.Dot(castData.caster.CasterTransform.forward,hitDirection)>=0)
-                    health.TakeDamage(CalculateDamgeInfo(castData));
+                Vector3 castDirection = castData.targetPosition - castData.caster.CasterTransform.position;
+                if (Vector3.Dot(castDirection, hitDirection)>=0)
+                    health.TakeDamage(CalculateDamgeInfo(castData, hitDirection));
             }
         }
     }

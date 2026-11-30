@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class PlayerUIController : MonoBehaviour
 {
     [Header("Skill")]
-    [SerializeField] private SkillSlot[] skilSlots;
+    [SerializeField] private SkillSlot[] skillSlots;
     [SerializeField] Transform player;
     IReadOnlyList<SkillRuntime> skills;
 
@@ -53,20 +53,20 @@ public class PlayerUIController : MonoBehaviour
         interaction.OnNearByWorkProgress+= UpdateWorkloadUI;
         resourceManager.OnResourceAdded+=HandleResourceAdded;
 
-        ClearSkillUI();
         ClearResourceUI();
         UpdateHealthUI();
 
-        this.skills = player.GetComponent<CharacterCombat>().Skills;
-        for (int i = 0; i < skilSlots.Length; i++)
+        this.skills = player.GetComponent<PlayerCombat>().Skills;
+        for (int i = 0; i < skillSlots.Length; i++)
         {
-            if (i >= skills.Count-1)
+            if (i >= skills.Count)
             {
-                skilSlots[i].gameObject.SetActive(false);
+                skillSlots[i].gameObject.SetActive(false);
             }
             else
             {
-                skilSlots[i].SetSkill(skills[i].skillData.Icon);
+                skillSlots[i].gameObject.SetActive(true);
+                skillSlots[i].SetSkill(skills[i].skillData.Icon);
             }
         }
     }
@@ -74,17 +74,9 @@ public class PlayerUIController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        for (int i = 1; i < skills.Count(); i++)
+        for (int i = 0; i < skills.Count(); i++)
         {
-            skilSlots[i].UpdateCooldownUI(skills[i].CooldownRemaining, skills[i].SkillCooldown);
-        }
-    }
-
-    private void ClearSkillUI()
-    {
-        foreach (SkillSlot slot in skilSlots)
-        {
-            slot.gameObject.SetActive(false);
+            skillSlots[i].UpdateCooldownUI(skills[i].CooldownRemaining, skills[i].SkillCooldown);
         }
     }
 
