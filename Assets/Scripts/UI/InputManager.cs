@@ -1,33 +1,46 @@
-using System;
+using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class InputManager : MonoBehaviour
 {
-    [SerializeField] Button basicAttackButton;
     [SerializeField] Joystick[] skillJoysticks;
     [SerializeField] Joystick movementJoystick;
+    
+    [SerializeField] Transform player;
 
-    [SerializeField] PlayerController player;
     private Character playerCharacter;
+    private PlayerMovement movement;
+    private PlayerCombat combat;
 
     private void Start()
     {
         playerCharacter = player.GetComponent<Character>();
+        combat = player.GetComponent<PlayerCombat>();
+        movement = player.GetComponent<PlayerMovement>();
 
-        basicAttackButton.onClick.AddListener(player.BasicAttack);
-        movementJoystick.OnJoystickDrag += player.OnMove;
-        movementJoystick.OnRelease += player.OnIdle;
+        movementJoystick.OnJoystickDrag += movement.OnMove;
+        movementJoystick.OnReleaseDrag += movement.OnIdle;
 
         playerCharacter.OnStunned += DisableInput;
         playerCharacter.OnStunRecover += EnableInput;
+
+        for (int i = 0; i < skillJoysticks.Length; i++)
+        {                 
+            int skillIndex = i;
+
+            skillJoysticks[i].OnReleaseDrag +=
+                input => combat.TryUseSkillWithManualAim(skillIndex, input);
+
+            skillJoysticks[i].OnTap +=
+                () => combat.TryUseSkillWithAutoTarget(skillIndex);
+        }
     }
 
     private void DisableInput()
     {
         movementJoystick.enabled = false;
-        basicAttackButton.enabled = false;
         foreach (Joystick joystick in skillJoysticks)
         {
             joystick.enabled = false;
@@ -37,7 +50,6 @@ public class InputManager : MonoBehaviour
     private void EnableInput()
     {
         movementJoystick.enabled = true;
-        basicAttackButton.enabled = true;
         foreach (Joystick joystick in skillJoysticks)
         {
             joystick.enabled = true;

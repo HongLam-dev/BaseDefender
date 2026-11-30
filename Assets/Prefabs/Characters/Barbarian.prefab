@@ -2560,7 +2560,6 @@ GameObject:
   - component: {fileID: 6571258313149324181}
   - component: {fileID: 6236278364779082394}
   - component: {fileID: 8654808645369587646}
-  - component: {fileID: 1227917435555563647}
   m_Layer: 8
   m_Name: Barbarian
   m_TagString: Player
@@ -2646,7 +2645,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   teamID: 0
-  maxHealth: 100
+  currentHealth: 0
 --- !u!114 &1927180420799857119
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2727,9 +2726,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   skills:
   - {fileID: 11400000, guid: a2649b24f5ec9a54c91d888d46b82933, type: 2}
-  targetLayer:
-    serializedVersion: 2
-    m_Bits: 0
+  projectileOrigin: {fileID: 0}
+  findTargetCircleRange: 2
 --- !u!114 &6236278364779082394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2742,7 +2740,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: affe368453f662e4b9f685ad21fc536a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Character
-  teamID: 0
   combat: {fileID: 0}
   health: {fileID: 0}
   movement: {fileID: 0}
@@ -2759,6 +2756,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2fe5e971db040004db8a555467ca391a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
+  TeamID: 0
   MaxHealth: 1000
   Atk: 10
   Defense: 10
@@ -2766,21 +2764,6 @@ MonoBehaviour:
   knockBackMultiplier: 1
   stunMultiplier: 1
   KnockBackForce: 0
---- !u!114 &1227917435555563647
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7874920329767137306}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76dfdd98002063a449aa54a7059c5913, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  combat: {fileID: 0}
-  movement: {fileID: 0}
-  character: {fileID: 0}
 --- !u!1 &8246422422395540457
 GameObject:
   m_ObjectHideFlags: 0

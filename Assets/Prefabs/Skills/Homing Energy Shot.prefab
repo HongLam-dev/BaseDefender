@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5874915607184086808}
   - component: {fileID: 8766438992680811370}
   m_Layer: 0
-  m_Name: EnergyShot
+  m_Name: Homing Energy Shot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -48,14 +48,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04e2cad3b1d6ea8458608f79cca8acf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectile
-  rb: {fileID: 5874915607184086808}
-  lifeTime: 3
-  penetrateObjects: 1
-  explodeRadius: 0
-  explodeDamge: 2
-  hitEffect: {fileID: 7981039455586229821}
+  explosionEffect:
+  - {fileID: 7981039455586229821}
   mainProjectile: {fileID: 6143668497895831467}
-  destroyTime: 2
+  explosionEffectTime: 2
 --- !u!54 &5874915607184086808
 Rigidbody:
   m_ObjectHideFlags: 0

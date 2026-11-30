@@ -272,11 +272,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2951712672721262034, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
       propertyPath: m_Name
-      value: SpiritShot Variant
+      value: Blue SpiritShot Variant
       objectReference: {fileID: 0}
     - target: {fileID: 2951712672721262034, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5017516704819225395, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
       propertyPath: hitEffect
@@ -286,6 +286,14 @@ PrefabInstance:
       propertyPath: mainProjectile
       value: 
       objectReference: {fileID: 5782010604133061373}
+    - target: {fileID: 5017516704819225395, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
+      propertyPath: explosionEffect.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5017516704819225395, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
+      propertyPath: 'explosionEffect.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4531479289504911136}
     - target: {fileID: 6513189564899750281, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.57702

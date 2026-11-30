@@ -20,8 +20,6 @@ MonoBehaviour:
   stunTime: 1
   baseCooldown: 4
   castRange: 2.5
-  requireTarget: 0
   speedMultiplier: 0
-  isSkillshot: 1
-  isHealingSkill: 0
-  icon: {fileID: 0}
+  isBuffSkill: 0
+  icon: {fileID: 21300000, guid: 8800802127da6354c9066e9ddc69f887, type: 3}

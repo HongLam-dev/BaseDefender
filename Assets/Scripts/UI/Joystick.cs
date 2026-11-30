@@ -10,9 +10,12 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     public float Vertical { get { return (snapY) ? SnapFloat(input.y, AxisOptions.Vertical) : input.y; } }
     public Vector2 Direction { get { return new Vector2(Horizontal, Vertical); } }
     public event Action<Vector2> OnJoystickDrag;
-    public event Action<Vector2> OnRelease;
+    public event Action<Vector2> OnReleaseDrag;
+    public event Action OnTap;
 
     private Vector2 lastDirection;
+    private float pointerDownTimer=0;
+    private bool isHolding=false;
 
     public float HandleRange
     {
@@ -38,6 +41,7 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     [SerializeField] protected RectTransform background = null;
     [SerializeField] private RectTransform handle = null;
+    [SerializeField] private float tapThreshold=0.3f;
     private RectTransform baseRect = null;
 
     private Canvas canvas;
@@ -64,7 +68,11 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public virtual void OnPointerDown(PointerEventData eventData)
     {
-        OnDrag(eventData);
+        isHolding = true;
+        if (pointerDownTimer>tapThreshold)
+        {
+            OnDrag(eventData);
+        }
     }
 
     public void OnDrag(PointerEventData eventData)
@@ -136,6 +144,17 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public virtual void OnPointerUp(PointerEventData eventData)
     {
+        if(pointerDownTimer<=tapThreshold)
+        {
+            OnTap?.Invoke();
+        }
+        else
+        {
+            OnReleaseDrag?.Invoke(lastDirection);
+            lastDirection = Vector3.zero;
+        }
+        isHolding = false;
+        pointerDownTimer = 0;
         ResetJoystick();
     }
 
@@ -163,15 +182,14 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     private void Update()
     {
-        if (Direction.sqrMagnitude > 0.001)
+        if(isHolding)
         {
-            OnJoystickDrag?.Invoke(Direction);
-            lastDirection = Direction;
-        }
-        else if (lastDirection.sqrMagnitude > 0.001)
-        {
-            OnRelease?.Invoke(lastDirection);
-            lastDirection = Direction;
+            pointerDownTimer += Time.deltaTime;
+            if(pointerDownTimer>tapThreshold)
+            {
+                OnJoystickDrag?.Invoke(Direction);
+                lastDirection = Direction;
+            }
         }
     }
 }

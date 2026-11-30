@@ -14533,7 +14533,7 @@ GameObject:
   - component: {fileID: 114060362495148082}
   - component: {fileID: 5017516704819225395}
   m_Layer: 0
-  m_Name: SpiritShot
+  m_Name: Purple Spirit Shot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14616,7 +14616,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7bf09b2efd018945b5aeb0e3d7aa993, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DirectionProjectile
-  hitEffect: {fileID: 4769671936429583831}
+  explosionEffect:
+  - {fileID: 4769671936429583831}
   mainProjectile: {fileID: 1059098897849818930}
   explosionEffectTime: 2
 --- !u!1 &5163101842857781641

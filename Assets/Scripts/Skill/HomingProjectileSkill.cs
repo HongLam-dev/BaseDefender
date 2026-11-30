@@ -14,9 +14,7 @@ public class HomingProjectileSkill : ProjectileSkill
         GameObject projectileObj = ProjectileManager.Instance.GetProjectile(projectilePrefab);
         HomingProjectile projectile = projectileObj.GetComponent<HomingProjectile>();
         projectileObj.transform.position = castData.projectileOrigin;
-        Vector3 direction = castData.targetPosition - castData.projectileOrigin;
-
-        projectile.Initialize(config,CalculateDamgeInfo(castData),castData.target,rotationSpeed);
+        projectile.Initialize(config,CalculateDamgeInfo(castData, Vector3.zero),castData.target,rotationSpeed);
     }
 
     protected override int CalculateDamage(int atk)

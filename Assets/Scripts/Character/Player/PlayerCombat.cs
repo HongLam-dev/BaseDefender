@@ -1,11 +1,16 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEngine.Windows;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
+using static UnityEngine.GraphicsBuffer;
 
 public class PlayerCombat : CharacterCombat {
 
+    [SerializeField] private float findTargetCircleRange = 2;
     Transform FindSuitableTargetInCastRange(Vector3 casterPosition,float castRadius)
     {
         Collider[] hits= Physics.OverlapSphere(casterPosition, castRadius);
@@ -20,30 +25,36 @@ public class PlayerCombat : CharacterCombat {
         return null;
     }
 
-    public bool TryUseSkill(int skillIndex,Vector2 input)
+    public bool TryUseSkillWithManualAim(int skillIndex,Vector2 input)
     {
         if (skillIndex >= skills.Count())
             return false;
 
-        Transform target = FindSuitableTargetInCastRange(transform.position, skills[skillIndex].CastRange);
-        if (!runtimeSkills[skillIndex].CanUse(transform.position, target))
-            return false;
+        Transform target = null;
+        float distance = input.magnitude * skills[skillIndex].CastRange;
 
-        Vector3 targetPosition=transform.position;
-        if (runtimeSkills[skillIndex].skillData.IsSkillSHot)
+        Vector3 direction = new Vector3(input.x, 0f, input.y);
+        Vector3 targetPosition = transform.position + direction.normalized * distance;
+        if (runtimeSkills[skillIndex].skillData.RequireTarget())
         {
-            if(target)
-            {
-                targetPosition = target.position;
-            }
+            target = FindSuitableTargetInCastRange(targetPosition, findTargetCircleRange);
+            if (!target)
+                return false;
+            targetPosition = target.position;
         }
-        else
-        {
-            float distance = input.magnitude * skills[skillIndex].CastRange;
 
-            Vector3 direction = new Vector3(input.x, 0f, input.y);
-            targetPosition =
-            transform.position + direction.normalized * distance;
+        return TryUseSkill(runtimeSkills[skillIndex], targetPosition, target);
+    }
+
+    public bool TryUseSkillWithAutoTarget(int skillIndex)
+    {
+        if (skillIndex >= skills.Count())
+            return false;
+        Transform target = FindSuitableTargetInCastRange(transform.position, skills[skillIndex].CastRange);
+        Vector3 targetPosition = transform.position+transform.forward;
+        if(target)
+        {
+            targetPosition = target.position;
         }
         return TryUseSkill(runtimeSkills[skillIndex], targetPosition, target);
     }

@@ -8,7 +8,7 @@ public abstract class Projectile : MonoBehaviour
 {
     ObjectPool<GameObject> ownerPool;
     protected Rigidbody rb;
-    [SerializeField] private ParticleSystem hitEffect;
+    [SerializeField] private ParticleSystem[] explosionEffect;
     [SerializeField] private GameObject mainProjectile;
     [SerializeField] private float explosionEffectTime = 2;
     private float currentLifeTime;
@@ -48,17 +48,17 @@ public abstract class Projectile : MonoBehaviour
                 {
                     DamageInfo damage = new DamageInfo(damageInfo.caster,
                         config.explodeDamage, damageInfo.Force,
-                        health.transform.position-this.transform.position
+                        health.transform.position-transform.position
                         , damageInfo.stunTime);
                     health.TakeDamage(damage);
                 }
             }
         }
-        if(hitEffect)
+        foreach(ParticleSystem explosionEffect in explosionEffect)
         {
-            hitEffect.Clear();
-            hitEffect.Play();
-            hitEffect.gameObject.SetActive(true);
+            explosionEffect.gameObject.SetActive(true);
+            explosionEffect.Clear();
+            explosionEffect.Play();
         }
     }
 
@@ -76,7 +76,10 @@ public abstract class Projectile : MonoBehaviour
     protected void ResetProjectile()
     {
         mainProjectile.SetActive(true);
-        hitEffect.gameObject.SetActive(false);
+        foreach (ParticleSystem explosionEffect in explosionEffect)
+        {
+            explosionEffect.gameObject.SetActive(false);
+        }
         GetComponentInChildren<Collider>().enabled = true;
         currentLifeTime = config.lifeTime;
     }

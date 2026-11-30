@@ -21,6 +21,5 @@ MonoBehaviour:
   baseCooldown: 1
   castRange: 1
   speedMultiplier: 0
-  isSkillshot: 1
-  isHealingSkill: 0
+  isBuffSkill: 0
   icon: {fileID: 21300000, guid: 8800802127da6354c9066e9ddc69f887, type: 3}
