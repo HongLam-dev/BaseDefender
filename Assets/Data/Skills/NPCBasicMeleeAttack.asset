@@ -19,7 +19,8 @@ MonoBehaviour:
   force: 0
   stunTime: 0
   baseCooldown: 1
-  castRange: 1
+  castRange: 1.5
   speedMultiplier: 0
-  isBuffSkill: 0
   icon: {fileID: 21300000, guid: 8800802127da6354c9066e9ddc69f887, type: 3}
+  TargetingType: 1
+  geometry: {fileID: 11400000, guid: 080ded2cf0c51a841a5a8cb04df99b7a, type: 2}

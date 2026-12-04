@@ -13,7 +13,7 @@ public class CharacterAnimationController : MonoBehaviour
 
     private Character character;
     private CharacterEquipment characterEquipment;
-    private Health heatlh;
+    private Health health;
     private CharacterMovement movement;
     private CharacterCombat combat;
     IWorker worker;
@@ -42,20 +42,36 @@ public class CharacterAnimationController : MonoBehaviour
         movement = GetComponent<CharacterMovement>();
         combat = GetComponent<CharacterCombat>();
         worker = GetComponent<IWorker>();
-        heatlh= GetComponent<Health>();
+        health= GetComponent<Health>();
         character = GetComponent<Character>();
 
         movement.OnMovement += HandleMovement;
         combat.OnBeginUsingSkill += SetSkillAnimation;
-        heatlh.OnHurt += HandleHurt;
-        heatlh.OnDeath += HandleDeath;
+        health.OnHurt += HandleHurt;
+        health.OnDeath += HandleDeath;
         character.OnStunned += HandleStunned;
-        character.OnStunRecover += HandleStunRecorver;
+        character.OnStunRecover += HandleStunRecover;
 
-        if(worker!=null)
+        if (worker != null)
         {
             worker.OnWork += StartWorkAnimation;
             worker.OnStopWorking += StopWorkAnimation;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        movement.OnMovement -= HandleMovement;
+        combat.OnBeginUsingSkill -= SetSkillAnimation;
+        health.OnHurt -= HandleHurt;
+        health.OnDeath -= HandleDeath;
+        character.OnStunned -= HandleStunned;
+        character.OnStunRecover -= HandleStunRecover;
+
+        if (worker != null)
+        {
+            worker.OnWork -= StartWorkAnimation;
+            worker.OnStopWorking -= StopWorkAnimation;
         }
     }
 
@@ -75,7 +91,7 @@ public class CharacterAnimationController : MonoBehaviour
         animator.SetBool("IsStunned", true);
     }
 
-    private void HandleStunRecorver()
+    private void HandleStunRecover()
     {
         animator.SetBool("IsStunned", false);
     }

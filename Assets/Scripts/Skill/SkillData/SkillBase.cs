@@ -1,8 +1,14 @@
-using System;
-using Unity.Mathematics;
+using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEngine.GraphicsBuffer;
+
+
+public enum TargetingType
+{
+    Teammate,
+    Enemy,
+    Any
+}
 
 public abstract class SkillBase : ScriptableObject
 {
@@ -20,12 +26,13 @@ public abstract class SkillBase : ScriptableObject
     [SerializeField] protected float castRange = 5.0f;
 
     [SerializeField] private float speedMultiplier = 0;
-    [SerializeField] private bool isBuffSkill = false;
 
     [SerializeField] private Sprite icon;
 
+    public TargetingType TargetingType=TargetingType.Enemy;
+    public SkillGeometryData geometry;
+
     public Sprite Icon=>icon;
-    public bool IsBuffSkill => isBuffSkill;
     public float BaseCooldown => baseCooldown;
     public float CastRange => castRange;
     public float[] Stages => stages;

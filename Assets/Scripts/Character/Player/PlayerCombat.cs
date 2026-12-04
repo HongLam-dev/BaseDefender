@@ -11,18 +11,31 @@ using static UnityEngine.GraphicsBuffer;
 public class PlayerCombat : CharacterCombat {
 
     [SerializeField] private float findTargetCircleRange = 2;
-    Transform FindSuitableTargetInCastRange(Vector3 casterPosition,float castRadius)
+    Transform FindNearestTargetInRange(Vector3 center,float castRadius)
     {
-        Collider[] hits= Physics.OverlapSphere(casterPosition, castRadius);
-        foreach(Collider hit in hits)
+        Collider[] hits= Physics.OverlapSphere(center, castRadius);
+        Transform bestTarget = null;
+        float closestDistance = float.MaxValue;
+
+        foreach (Collider hit in hits)
         {
-            Health hitTarget = hit.GetComponent<Health>();
-            if (hitTarget&&hitTarget.TeamID!=TeamID)
+            Health targetHealth = hit.GetComponent<Health>();
+            if (!targetHealth||targetHealth.TeamID==stats.TeamID)
             {
-                return hit.transform;
+                continue;
+            }
+            float distance = Vector3.Distance(
+                center,
+                hit.transform.position
+            );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                bestTarget = hit.transform;
             }
         }
-        return null;
+        return bestTarget;
     }
 
     public bool TryUseSkillWithManualAim(int skillIndex,Vector2 input)
@@ -37,7 +50,7 @@ public class PlayerCombat : CharacterCombat {
         Vector3 targetPosition = transform.position + direction.normalized * distance;
         if (runtimeSkills[skillIndex].skillData.RequireTarget())
         {
-            target = FindSuitableTargetInCastRange(targetPosition, findTargetCircleRange);
+            target = FindNearestTargetInRange(targetPosition, findTargetCircleRange);
             if (!target)
                 return false;
             targetPosition = target.position;
@@ -50,7 +63,7 @@ public class PlayerCombat : CharacterCombat {
     {
         if (skillIndex >= skills.Count())
             return false;
-        Transform target = FindSuitableTargetInCastRange(transform.position, skills[skillIndex].CastRange);
+        Transform target = FindNearestTargetInRange(transform.position, skills[skillIndex].CastRange);
         Vector3 targetPosition = transform.position+transform.forward;
         if(target)
         {

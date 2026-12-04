@@ -19,7 +19,6 @@ public class DirectionProjectile : Projectile
         this.direction = direction.normalized;
         this.destroyOnDealDamge = destroyOnHit;
         transform.rotation = Quaternion.LookRotation(direction);
-
         base.Initialize(config,damageInfo);
     }
 

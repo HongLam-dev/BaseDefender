@@ -5,10 +5,11 @@ using UnityEngine;
 
 public class InputManager : MonoBehaviour
 {
-    [SerializeField] Joystick[] skillJoysticks;
+    public Joystick[] skillJoysticks;
+
     [SerializeField] Joystick movementJoystick;
     
-    [SerializeField] Transform player;
+    public Transform player;
 
     private Character playerCharacter;
     private PlayerMovement movement;
@@ -22,6 +23,7 @@ public class InputManager : MonoBehaviour
 
         movementJoystick.OnJoystickDrag += movement.OnMove;
         movementJoystick.OnReleaseDrag += movement.OnIdle;
+        movementJoystick.OnDisabled += movement.OnIdle;
 
         playerCharacter.OnStunned += DisableInput;
         playerCharacter.OnStunRecover += EnableInput;

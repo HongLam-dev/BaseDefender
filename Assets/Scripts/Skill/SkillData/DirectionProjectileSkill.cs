@@ -16,6 +16,9 @@ public class DirectionProjectileSkill: ProjectileSkill
         DirectionProjectile projectile= projectileObj.GetComponent<DirectionProjectile>();
         projectileObj.transform.position = castData.projectileOrigin;
         Vector3 direction = castData.targetPosition - castData.projectileOrigin;
+
+        config.lifeTime = castRange / config.speed;
+
         if (direction == Vector3.zero)
             direction = castData.caster.CasterTransform.forward;
         projectile.Initialize(config,CalculateDamgeInfo(castData, direction),direction,destroyOnHit);
