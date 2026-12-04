@@ -11,6 +11,8 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     public Vector2 Direction { get { return new Vector2(Horizontal, Vertical); } }
     public event Action<Vector2> OnJoystickDrag;
     public event Action<Vector2> OnReleaseDrag;
+
+    public event Action<Vector2> OnDisabled;
     public event Action OnTap;
 
     private Vector2 lastDirection;
@@ -144,22 +146,26 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
 
     public virtual void OnPointerUp(PointerEventData eventData)
     {
-        if(pointerDownTimer<=tapThreshold)
+        if(isHolding)
         {
-            OnTap?.Invoke();
+            if (pointerDownTimer <= tapThreshold)
+            {
+                OnTap?.Invoke();
+            }
+            else
+            {
+                OnReleaseDrag?.Invoke(lastDirection);
+                lastDirection = Vector3.zero;
+            }
         }
-        else
-        {
-            OnReleaseDrag?.Invoke(lastDirection);
-            lastDirection = Vector3.zero;
-        }
-        isHolding = false;
         pointerDownTimer = 0;
+        isHolding = false;
         ResetJoystick();
     }
 
     protected virtual void OnDisable()
     {
+        OnDisabled?.Invoke(Direction);
         ResetJoystick();
     }
 
