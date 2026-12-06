@@ -7,5 +7,7 @@ public struct ProjectileConfig
     public float explodeRadius;
     public int explodeDamage;
     public float speed;
-    [HideInInspector] public float lifeTime;
+    public float maxTravelDistance;
+
+    public float Lifetime => maxTravelDistance / speed;
 }

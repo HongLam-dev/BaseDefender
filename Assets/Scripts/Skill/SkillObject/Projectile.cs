@@ -81,7 +81,7 @@ public abstract class Projectile : MonoBehaviour
             explosionEffect.gameObject.SetActive(false);
         }
         GetComponentInChildren<Collider>().enabled = true;
-        currentLifeTime = config.lifeTime;
+        currentLifeTime = config.Lifetime;
     }
 
     public void SetPool(ObjectPool<GameObject> owner)

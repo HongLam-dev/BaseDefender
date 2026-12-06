@@ -48,7 +48,7 @@ public class TargetSelectVisualizer : BaseAimShapeVisualizer
             );
 
             float distanceFromCaster = Vector3.Distance(caster.CasterTransform.position, hit.transform.position);
-            if (distanceFromCaster > skillData.CastRange)
+            if (distanceFromCaster > skillData.EffectiveRange)
                 continue;
 
             if (distanceFromCheckCenter < closestDistance)

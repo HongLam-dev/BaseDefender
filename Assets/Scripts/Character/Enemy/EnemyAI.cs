@@ -24,12 +24,12 @@ public class EnemyAI : MonoBehaviour
         stats = GetComponent<CharacterStats>();
         health.OnHurt += HandleHurt;
 
-        smallestSkillRange = combat.Skills[0].skillData.CastRange;
+        smallestSkillRange = combat.Skills[0].skillData.EffectiveRange;
         foreach (SkillRuntime skill in combat.Skills)
         {
-            if(skill.skillData.CastRange<smallestSkillRange)
+            if(skill.skillData.EffectiveRange<smallestSkillRange)
             {
-                smallestSkillRange = skill.skillData.CastRange;
+                smallestSkillRange = skill.skillData.EffectiveRange;
             }
         }
     }
@@ -42,8 +42,10 @@ public class EnemyAI : MonoBehaviour
         {
             Vector3 closestPoint = targetCollider.ClosestPoint(transform.position);
             float distance = Vector3.Distance(transform.position, closestPoint);
+            
             if (distance <=smallestSkillRange-safeStoppingDistanceOffset)
             {
+                Debug.Log(distance);
                 combat.TryUseAvailableSkill(target.transform, targetCollider);
                 movement.Stop();
             }

@@ -37,7 +37,7 @@ public class PlayerCombat : CharacterCombat {
             return false;
 
         Transform target = null;
-        float distance = input.magnitude * skills[skillIndex].CastRange;
+        float distance = input.magnitude * skills[skillIndex].EffectiveRange;
 
         Vector3 direction = new Vector3(input.x, 0f, input.y);
         Vector3 targetPosition = transform.position + direction.normalized * distance;
@@ -56,7 +56,7 @@ public class PlayerCombat : CharacterCombat {
     {
         if (skillIndex >= skills.Count())
             return false;
-        Transform target = FindNearestTargetInRange(transform.position, skills[skillIndex].CastRange);
+        Transform target = FindNearestTargetInRange(transform.position, skills[skillIndex].EffectiveRange);
         Vector3 targetPosition = transform.position+transform.forward;
         if(target)
         {
