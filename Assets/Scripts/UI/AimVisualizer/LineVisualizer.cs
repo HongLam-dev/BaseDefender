@@ -13,7 +13,7 @@ public class LineVisualizer : BaseAimShapeVisualizer
     [SerializeField] private float arrowTailLength = 1.5f;
 
 
-    public override void Draw(Vector3 position, Vector2 input, SkillBase skillData)
+    public override void Draw(ISkillCaster caster, Vector2 input, SkillBase skillData, Vector3 position)
     {
         if (skillData.geometry is not LineGeometryData lineData)
             return;

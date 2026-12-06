@@ -7,6 +7,7 @@ public class AimVisualizer:MonoBehaviour
     [SerializeField] InputManager inputManager;
     [SerializeField] DashedCircle rangeCircle;
     [SerializeField] ConeVisualizer coneVisualizer;
+    [SerializeField] TargetSelectVisualizer targetSelectVisualizer;
     private BaseAimShapeVisualizer activeVisualizer;
     private PlayerCombat combat;
     private Action<Vector2>[] dragCallbacks;
@@ -29,7 +30,7 @@ public class AimVisualizer:MonoBehaviour
 
             dragCallbacks[i] = input =>
                 Draw(
-                    combat.transform.position,
+                    combat,
                     input,
                     combat.Skills[skillIndex].skillData
                 );
@@ -43,13 +44,13 @@ public class AimVisualizer:MonoBehaviour
         }
     }
 
-    private void Draw(Vector3 position,Vector2 input,SkillBase skill)
+    private void Draw(ISkillCaster caster,Vector2 input,SkillBase skill)
    {
         if(!activeVisualizer)
         {
             rangeCircle.gameObject.SetActive(true);
             rangeCircle.SetRadius(skill.CastRange);
-            activeVisualizer = lineVisualier;
+            activeVisualizer = targetSelectVisualizer;
             if (skill.geometry != null)
             {
                 switch (skill.geometry.Shape)
@@ -64,9 +65,23 @@ public class AimVisualizer:MonoBehaviour
             }
             activeVisualizer.gameObject.SetActive(true);
         }
-        activeVisualizer.Draw(position,input,skill);
-        rangeCircle.transform.position = position;
-        activeVisualizer.transform.position = position;
+        Vector3 targetPosition = caster.CasterTransform.position;
+        if (skill.OriginMode==SkillOriginMode.Caster)
+        {
+            activeVisualizer.Draw(caster, input, skill, caster.CasterTransform.position);
+
+        }
+        else
+        {
+            float distance = input.magnitude * skill.CastRange;
+
+            Vector3 direction = new Vector3(input.x, 0f, input.y);
+            targetPosition = caster.CasterTransform.position + direction.normalized * distance;
+            activeVisualizer.Draw(caster, input, skill, targetPosition);
+        }
+
+        activeVisualizer.transform.position = new Vector3(targetPosition.x, activeVisualizer.transform.position.y, targetPosition.z);
+        rangeCircle.transform.position = caster.CasterTransform.position;
     }
 
     private void StopDrawing(Vector2 lastInput)

@@ -4,5 +4,5 @@ public abstract class BaseAimShapeVisualizer:MonoBehaviour
 {
     [SerializeField] protected Image baseSprite;
 
-    public abstract void Draw(Vector3 position,Vector2 input, SkillBase skillData);
+    public abstract void Draw(ISkillCaster caster,Vector2 input, SkillBase skillData,Vector3 position);
 }

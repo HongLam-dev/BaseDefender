@@ -1,8 +1,6 @@
-using NUnit.Framework.Interfaces;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,7 +31,7 @@ public class PlayerUIController : MonoBehaviour
 
     [SerializeField] private Vector3 targetIndicatorOffset;
 
-    [SerializeField] private Transform targetIndicator;
+    [SerializeField] private PingPongAroundCenter targetIndicator;
 
     [SerializeField] private PlayerResourceManager resourceManager;
 
@@ -147,9 +145,7 @@ public class PlayerUIController : MonoBehaviour
         if(work!=null)
         {
             WorkInfo info = work.GetWorkInfo();
-            targetIndicator.GetComponent<PingPongAroundCenter>()?.SetPosition(info.position + targetIndicatorOffset);
-            targetIndicator.gameObject.SetActive(true);
-            
+            SetTargetIndicator(info.position);
             switch(work.GetWorkInfo().type)
             {
                 case WorkType.Lumbering:
@@ -167,7 +163,7 @@ public class PlayerUIController : MonoBehaviour
         }
         else
         {
-            targetIndicator.gameObject.SetActive(false);
+            HideTargetIndicator();
             HideWorkDetail();
         }
     }
@@ -189,5 +185,17 @@ public class PlayerUIController : MonoBehaviour
                 UpdateSoulUI(resourceManager.GetResourceAmount(resource.item.id));
                 break;
         }
+    }
+
+    public void SetTargetIndicator(Vector3 position)
+    {
+        targetIndicator.SetPosition(position + targetIndicatorOffset);
+        targetIndicator.gameObject.SetActive(true);
+
+    }
+
+    public void HideTargetIndicator()
+    {
+        targetIndicator.gameObject.SetActive(false);
     }
 }

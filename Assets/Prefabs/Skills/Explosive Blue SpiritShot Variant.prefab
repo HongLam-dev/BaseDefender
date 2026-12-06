@@ -10,7 +10,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1569707332646440591, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
       propertyPath: m_Name
-      value: Explosive Blue SpiritShot Variant Variant
+      value: Explosive Blue SpiritShot Variant
+      objectReference: {fileID: 0}
+    - target: {fileID: 4371612887892859759, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
+      propertyPath: m_Size.x
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4371612887892859759, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
+      propertyPath: m_Size.y
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 4371612887892859759, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
+      propertyPath: m_Size.z
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 7448198347267451604, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
       propertyPath: m_LocalPosition.x

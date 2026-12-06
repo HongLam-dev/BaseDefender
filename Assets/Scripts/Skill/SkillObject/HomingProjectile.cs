@@ -42,7 +42,7 @@ public class HomingProjectile:Projectile
         if (target == null)
             return;
         direction = (target.transform.position - transform.position).normalized;
-
+        
         Quaternion targetRotation = Quaternion.LookRotation(direction);
 
         rb.MoveRotation(
