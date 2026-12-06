@@ -1,3 +1,5 @@
+using System;
+using Unity.VisualScripting;
 using UnityEngine;
 using static Unity.VectorGraphics.VectorUtils;
 using static UnityEngine.UI.Image;
@@ -7,6 +9,11 @@ using static UnityEngine.UI.Image;
 )]
 class BasicMeleeAttack : SkillBase
 {
+    [SerializeField] float damageRange=2.0f;
+    [SerializeField] float damageAngle = 120f;
+    public override SkillOriginMode OriginMode =>
+    SkillOriginMode.Caster;
+    public override float EffectiveRange => damageRange;
     override public void ExcuteStage(SkillCastData castData, int state)
     {    
         Collider[] colliders = Physics.OverlapSphere(
@@ -16,11 +23,15 @@ class BasicMeleeAttack : SkillBase
 
         foreach (Collider col in colliders)
         {
+            if (col is MeshCollider mesh && !mesh.convex)
+                continue;
+
             Vector3 castDirection = castData.targetPosition - castData.caster.CasterTransform.position;
+            Vector3 closestPoint = col.ClosestPoint(castData.caster.CasterTransform.position);
             if (!geometry.Contains(
                 castData.caster.CasterTransform.position,
                 castDirection,
-                col.transform.position))
+                closestPoint))
                 continue;
 
             Health health = col.GetComponent<Health>();
@@ -36,5 +47,10 @@ class BasicMeleeAttack : SkillBase
     protected override int CalculateDamage(int atk)
     {
         return baseDamage + atk;
+    }
+
+    protected override SkillGeometryData CreateGeometry()
+    {
+        return new ConeGeometryData(damageRange, damageAngle);
     }
 }

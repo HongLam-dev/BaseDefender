@@ -49,7 +49,7 @@ public class AimVisualizer:MonoBehaviour
         if(!activeVisualizer)
         {
             rangeCircle.gameObject.SetActive(true);
-            rangeCircle.SetRadius(skill.CastRange);
+            rangeCircle.SetRadius(skill.EffectiveRange);
             activeVisualizer = targetSelectVisualizer;
             if (skill.geometry != null)
             {
@@ -73,7 +73,7 @@ public class AimVisualizer:MonoBehaviour
         }
         else
         {
-            float distance = input.magnitude * skill.CastRange;
+            float distance = input.magnitude * skill.EffectiveRange;
 
             Vector3 direction = new Vector3(input.x, 0f, input.y);
             targetPosition = caster.CasterTransform.position + direction.normalized * distance;
@@ -81,7 +81,7 @@ public class AimVisualizer:MonoBehaviour
         }
 
         activeVisualizer.transform.position = new Vector3(targetPosition.x, activeVisualizer.transform.position.y, targetPosition.z);
-        rangeCircle.transform.position = caster.CasterTransform.position;
+        rangeCircle.transform.position = new Vector3(caster.CasterTransform.position.x, activeVisualizer.transform.position.y, caster.CasterTransform.position.z);
     }
 
     private void StopDrawing(Vector2 lastInput)

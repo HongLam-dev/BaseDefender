@@ -9,11 +9,7 @@ public enum GeometryShape
     Target
 }
 
-[CreateAssetMenu(fileName = "NewSkillGeometryData",
-    menuName = "Game/Skill Geometry Data"
-)]
-
-public abstract class SkillGeometryData : ScriptableObject
+public abstract class SkillGeometryData
 {
     public abstract GeometryShape Shape { get; }
     public abstract bool Contains(

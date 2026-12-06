@@ -29,15 +29,9 @@ public abstract class SkillBase : ScriptableObject
 
     [SerializeField] protected float baseCooldown = 1;
 
-    [SerializeField] private SkillOriginMode originMode;
-    [SerializeField] private float castRange;
+    public abstract SkillOriginMode OriginMode { get; }
 
-    public SkillOriginMode OriginMode => originMode;
-
-    public float CastRange =>
-        originMode == SkillOriginMode.TargetPosition
-            ? castRange
-            : geometry.GetBoundingRadius();
+    public abstract float EffectiveRange { get; }
 
     [SerializeField] private float speedMultiplier = 0;
 
@@ -55,10 +49,10 @@ public abstract class SkillBase : ScriptableObject
     protected abstract int CalculateDamage(int atk);
 
     public abstract void ExcuteStage(SkillCastData castData,int state);
- 
+    protected abstract SkillGeometryData CreateGeometry();
     public virtual bool IsTargetInEffectiveRange(float distance)
     {
-        if (distance>castRange)
+        if (distance>EffectiveRange)
             return false;
         return true;
     }
@@ -75,6 +69,21 @@ public abstract class SkillBase : ScriptableObject
     public virtual bool RequireTarget()
     {
         return false;
+    }
+
+    protected virtual void OnEnable()
+    {
+        RefreshGeometry();
+    }
+
+    protected virtual void OnValidate()
+    {
+        RefreshGeometry();
+    }
+
+    private void RefreshGeometry()
+    {
+        geometry = CreateGeometry();
     }
 }
 

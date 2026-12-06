@@ -1,21 +1,21 @@
 ﻿using UnityEngine;
 
-[CreateAssetMenu(
-    fileName = "New Line Geometry",
-    menuName = "Skills/Geometry/Line"
-)]
 public class LineGeometryData : SkillGeometryData
 {
     public override GeometryShape Shape => GeometryShape.Line;
-    [SerializeField, Min(0f)]
     private float length = 8f;
 
-    [SerializeField, Min(0f)]
     private float width = 1f;
 
     public float Length => length;
     public float Width => width;
 
+    public LineGeometryData(float length,float width)
+    {
+        this.length = length;
+        this.width = width;
+    }
+    
     public override bool Contains(
         Vector3 origin,
         Vector3 direction,

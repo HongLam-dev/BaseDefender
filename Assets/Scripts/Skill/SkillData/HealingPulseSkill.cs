@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "NewSkill",
@@ -5,6 +6,8 @@ using UnityEngine;
 )]
 public class HealingPulseSkill : SkillBase
 {
+    public override SkillOriginMode OriginMode =>
+    SkillOriginMode.TargetPosition;
     [SerializeField]
     private GameObject prefab;
     [SerializeField]
@@ -12,6 +15,10 @@ public class HealingPulseSkill : SkillBase
 
     [SerializeField]
     private float healInterval = 1;
+
+    [SerializeField] private float targetingRange=10;
+
+    public override float EffectiveRange => targetingRange;
 
     override public void ExcuteStage(SkillCastData castData, int state)
     {
@@ -26,5 +33,10 @@ public class HealingPulseSkill : SkillBase
     protected override int CalculateDamage(int atk)
     {
         return baseDamage;
+    }
+
+    protected override SkillGeometryData CreateGeometry()
+    {
+        return null;
     }
 }

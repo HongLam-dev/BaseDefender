@@ -1,21 +1,21 @@
 ﻿using UnityEngine;
 using UnityEngine.UIElements;
 
-[CreateAssetMenu(
-    fileName = "New Cone Geometry",
-    menuName = "Skills/Geometry/Cone"
-)]
 public class ConeGeometryData : SkillGeometryData
 {
     public override GeometryShape Shape => GeometryShape.Cone;
-    [SerializeField, Min(0f)]
     private float range = 5f;
 
-    [SerializeField, Range(0f, 360f)]
     private float angle = 90f;
 
     public float Range => range;
     public float Angle => angle;
+
+    public ConeGeometryData(float range,float angle)
+    {
+        this.range = range;
+        this.angle = angle;
+    }
 
     public override bool Contains(
         Vector3 origin,
