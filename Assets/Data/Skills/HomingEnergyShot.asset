@@ -21,13 +21,15 @@ MonoBehaviour:
   baseCooldown: 5
   castRange: 10
   speedMultiplier: 0
-  isBuffSkill: 0
   icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
+  TargetingType: 1
+  geometry: {fileID: 0}
   config:
     penetrateObjects: 0
     explodeRadius: 3
     explodeDamage: 3
     speed: 10
-    lifeTime: 3
+    lifeTime: 5
   projectilePrefab: {fileID: 4847147812981058935, guid: 429a7b262b3fe2d4ea628d28927c13e5, type: 3}
   rotationSpeed: 50
+  maxLifeTime: 5

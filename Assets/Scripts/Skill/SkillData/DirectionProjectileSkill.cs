@@ -17,7 +17,7 @@ public class DirectionProjectileSkill: ProjectileSkill
         projectileObj.transform.position = castData.projectileOrigin;
         Vector3 direction = castData.targetPosition - castData.projectileOrigin;
 
-        config.lifeTime = castRange / config.speed;
+        config.lifeTime = CastRange / config.speed;
 
         if (direction == Vector3.zero)
             direction = castData.caster.CasterTransform.forward;

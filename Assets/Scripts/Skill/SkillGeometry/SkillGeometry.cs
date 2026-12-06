@@ -9,12 +9,6 @@ public enum GeometryShape
     Target
 }
 
-public enum Origin
-{
-    Caster,
-    CastPosition
-}
-
 [CreateAssetMenu(fileName = "NewSkillGeometryData",
     menuName = "Game/Skill Geometry Data"
 )]
@@ -29,4 +23,5 @@ public abstract class SkillGeometryData : ScriptableObject
   );
 
     public abstract float GetBoundingRadius();
+
 }

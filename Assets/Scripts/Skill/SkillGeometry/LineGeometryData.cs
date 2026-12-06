@@ -48,4 +48,5 @@ public class LineGeometryData : SkillGeometryData
             length * length + (width * width * 0.25f)
         );
     }
+
 }

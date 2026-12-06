@@ -736,6 +736,7 @@ MonoBehaviour:
   inputManager: {fileID: 1569673531}
   rangeCircle: {fileID: 910011831}
   coneVisualizer: {fileID: 1556154299}
+  targetSelectVisualizer: {fileID: 1272255278}
 --- !u!1 &280806158
 GameObject:
   m_ObjectHideFlags: 0
@@ -4471,6 +4472,7 @@ GameObject:
   - component: {fileID: 1272255275}
   - component: {fileID: 1272255277}
   - component: {fileID: 1272255276}
+  - component: {fileID: 1272255278}
   m_Layer: 5
   m_Name: TargetSelectVisualizer
   m_TagString: Untagged
@@ -4535,6 +4537,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1272255274}
   m_CullTransparentMesh: 1
+--- !u!114 &1272255278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1272255274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08ef2dbce5472f4408cd865a78c0856e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  baseSprite: {fileID: 0}
+  selectRange: 2
+  uiController: {fileID: 1569673530}
 --- !u!1 &1290066717
 GameObject:
   m_ObjectHideFlags: 0
@@ -6067,7 +6084,7 @@ MonoBehaviour:
   miningIcon: {fileID: 462114895, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
   workButtonIcon: {fileID: 1139222940}
   targetIndicatorOffset: {x: 0, y: 5, z: 0}
-  targetIndicator: {fileID: 1380510992}
+  targetIndicator: {fileID: 1380510995}
   resourceManager: {fileID: 625023441}
   healthFill: {fileID: 1290066719}
   healthText: {fileID: 1839157755}
@@ -7831,13 +7848,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 675940741419254715, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
+      propertyPath: m_BaseOffset
+      value: 1.21
+      objectReference: {fileID: 0}
     - target: {fileID: 1131307677037934016, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_LocalPosition.x
       value: 35.7
       objectReference: {fileID: 0}
     - target: {fileID: 1131307677037934016, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.35
+      value: 1.77
       objectReference: {fileID: 0}
     - target: {fileID: 1131307677037934016, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7871,6 +7892,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1281281207525849211, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.16
+      objectReference: {fileID: 0}
     - target: {fileID: 3146564113389279588, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Name
       value: Skeleton_minion
@@ -7898,6 +7923,14 @@ PrefabInstance:
     - target: {fileID: 7637761710601646162, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Constraints
       value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 9074067914146120566, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9074067914146120566, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
+      propertyPath: m_Center.y
+      value: -0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8101,7 +8134,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -11.38
+      value: 25.05
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8145,16 +8178,20 @@ PrefabInstance:
       objectReference: {fileID: 625023441}
     - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: skills.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: 'skills.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: a2649b24f5ec9a54c91d888d46b82933, type: 2}
+      objectReference: {fileID: 11400000, guid: fbfb529005cf7714ea021ee894c0428f, type: 2}
     - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: 'skills.Array.data[1]'
       value: 
       objectReference: {fileID: 11400000, guid: a0346583763ec3c499d51e8e6b6147eb, type: 2}
+    - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
+      propertyPath: 'skills.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a2649b24f5ec9a54c91d888d46b82933, type: 2}
     - target: {fileID: 7874920329767137306, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_Name
       value: Barbarian

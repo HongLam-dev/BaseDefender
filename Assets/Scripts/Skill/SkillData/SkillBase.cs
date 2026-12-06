@@ -10,6 +10,12 @@ public enum TargetingType
     Any
 }
 
+public enum SkillOriginMode
+{
+    Caster,
+    TargetPosition
+}
+
 public abstract class SkillBase : ScriptableObject
 {
     [SerializeField]  private string animation = "MeleeAttack";
@@ -23,7 +29,15 @@ public abstract class SkillBase : ScriptableObject
 
     [SerializeField] protected float baseCooldown = 1;
 
-    [SerializeField] protected float castRange = 5.0f;
+    [SerializeField] private SkillOriginMode originMode;
+    [SerializeField] private float castRange;
+
+    public SkillOriginMode OriginMode => originMode;
+
+    public float CastRange =>
+        originMode == SkillOriginMode.TargetPosition
+            ? castRange
+            : geometry.GetBoundingRadius();
 
     [SerializeField] private float speedMultiplier = 0;
 
@@ -34,7 +48,6 @@ public abstract class SkillBase : ScriptableObject
 
     public Sprite Icon=>icon;
     public float BaseCooldown => baseCooldown;
-    public float CastRange => castRange;
     public float[] Stages => stages;
     public float SpeedMultiplier => speedMultiplier;
     public string Animation => animation;
