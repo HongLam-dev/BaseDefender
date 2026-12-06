@@ -21,7 +21,7 @@ MonoBehaviour:
   baseCooldown: 5
   speedMultiplier: 0
   icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
-  TargetingType: 1
+  TargetingType: 2
   config:
     penetrateObjects: 0
     explodeRadius: 3

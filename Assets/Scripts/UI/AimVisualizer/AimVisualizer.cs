@@ -7,6 +7,7 @@ public class AimVisualizer:MonoBehaviour
     [SerializeField] InputManager inputManager;
     [SerializeField] DashedCircle rangeCircle;
     [SerializeField] ConeVisualizer coneVisualizer;
+    [SerializeField] CircleVisualizer circleVisualizer;
     [SerializeField] TargetSelectVisualizer targetSelectVisualizer;
     private BaseAimShapeVisualizer activeVisualizer;
     private PlayerCombat combat;
@@ -60,6 +61,9 @@ public class AimVisualizer:MonoBehaviour
                         break;
                     case GeometryShape.Cone:
                         activeVisualizer = coneVisualizer;
+                        break;
+                    case GeometryShape.Circle:
+                        activeVisualizer = circleVisualizer;
                         break;
                 }
             }

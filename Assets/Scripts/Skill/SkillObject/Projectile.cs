@@ -32,22 +32,22 @@ public abstract class Projectile : MonoBehaviour
         currentLifeTime -= Time.deltaTime;
         if (currentLifeTime <= 0)
         {
-           StartCoroutine(DestroyCoroutine());
+            StartCoroutine(DestroyCoroutine());
         }
     }
 
     protected void Explode()
     {
-        if(config.explodeRadius!=0)
+        if(config.explosionRadius!=0)
         {
-           Collider[] hits= Physics.OverlapSphere(transform.position, config.explodeRadius);
+           Collider[] hits= Physics.OverlapSphere(transform.position, config.explosionRadius);
             foreach(Collider hit in hits)
             {
                 Health health = hit.GetComponent<Health>();
                 if (health && health.TeamID != damageInfo.caster.TeamID)
                 {
                     DamageInfo damage = new DamageInfo(damageInfo.caster,
-                        config.explodeDamage, damageInfo.Force,
+                        config.explosionDamage, damageInfo.Force,
                         health.transform.position-transform.position
                         , damageInfo.stunTime);
                     health.TakeDamage(damage);

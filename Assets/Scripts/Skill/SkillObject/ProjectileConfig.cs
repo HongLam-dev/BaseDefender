@@ -4,8 +4,8 @@
 public struct ProjectileConfig
 {
     public bool penetrateObjects;
-    public float explodeRadius;
-    public int explodeDamage;
+    public float explosionRadius;
+    public int explosionDamage;
     public float speed;
     public float maxTravelDistance;
 
