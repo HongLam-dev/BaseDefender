@@ -19,7 +19,7 @@ public class DirectionProjectileSkill: ProjectileSkill
         GameObject projectileObj = ProjectileManager.Instance.GetProjectile(projectilePrefab);
         DirectionProjectile projectile= projectileObj.GetComponent<DirectionProjectile>();
         projectileObj.transform.position = castData.projectileOrigin;
-        Vector3 direction = castData.targetPosition - castData.projectileOrigin;
+        Vector3 direction = castData.targetCastPosition - castData.projectileOrigin;
 
         if (direction == Vector3.zero)
             direction = castData.caster.CasterTransform.forward;

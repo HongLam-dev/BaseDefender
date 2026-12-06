@@ -45,7 +45,6 @@ public class EnemyAI : MonoBehaviour
             
             if (distance <=smallestSkillRange-safeStoppingDistanceOffset)
             {
-                Debug.Log(distance);
                 combat.TryUseAvailableSkill(target.transform, targetCollider);
                 movement.Stop();
             }

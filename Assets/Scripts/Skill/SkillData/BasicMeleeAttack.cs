@@ -26,20 +26,18 @@ class BasicMeleeAttack : SkillBase
             if (col is MeshCollider mesh && !mesh.convex)
                 continue;
 
-            Vector3 castDirection = castData.targetPosition - castData.caster.CasterTransform.position;
-            Vector3 closestPoint = col.ClosestPoint(castData.caster.CasterTransform.position);
-            if (!geometry.Contains(
-                castData.caster.CasterTransform.position,
-                castDirection,
-                closestPoint))
-                continue;
-
             Health health = col.GetComponent<Health>();
             if (health)
             {
+                Vector3 castDirection = castData.targetCastPosition - castData.caster.CasterTransform.position;
+                Vector3 closestPoint = col.ClosestPoint(castData.caster.CasterTransform.position);
+                if (!geometry.Contains(
+                    castData.caster.CasterTransform.position,
+                    castDirection,
+                    closestPoint))
+                    continue;
                 Vector3 hitDirection = col.transform.position - castData.caster.CasterTransform.position;
-                if (Vector3.Dot(castDirection, hitDirection) >= 0)
-                    health.TakeDamage(CalculateDamgeInfo(castData, hitDirection));
+                health.TakeDamage(CalculateDamgeInfo(castData, hitDirection));
             }
         }
     }

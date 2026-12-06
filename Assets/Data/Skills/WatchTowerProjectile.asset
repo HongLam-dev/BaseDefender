@@ -27,7 +27,7 @@ MonoBehaviour:
     explodeRadius: 0
     explodeDamage: 0
     speed: 15
-    maxTravelDistance: 20
+    maxTravelDistance: 10
   projectilePrefab: {fileID: 1569707332646440591, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
   destroyOnHit: 1
   projectileSize: 1
