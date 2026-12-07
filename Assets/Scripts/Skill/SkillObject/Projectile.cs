@@ -1,16 +1,15 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
-using static UnityEngine.Rendering.STP;
 
-public abstract class Projectile : MonoBehaviour
+[RequireComponent(typeof(Explosion))]
+public abstract class Projectile : MonoBehaviour, IPoolable
 {
     ObjectPool<GameObject> ownerPool;
     protected Rigidbody rb;
-    [SerializeField] private ParticleSystem[] explosionEffect;
     [SerializeField] private GameObject mainProjectile;
     [SerializeField] private float explosionEffectTime = 2;
+    private Explosion explosion;
     private float currentLifeTime;
     protected ProjectileConfig config;
     protected DamageInfo damageInfo;
@@ -18,12 +17,12 @@ public abstract class Projectile : MonoBehaviour
     {
         this.config = config;
         this.damageInfo = damageInfo;
-        ResetProjectile();
     }
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        explosion = GetComponent<Explosion>();
     }
 
     // Update is called once per frame
@@ -33,32 +32,6 @@ public abstract class Projectile : MonoBehaviour
         if (currentLifeTime <= 0)
         {
             StartCoroutine(DestroyCoroutine());
-        }
-    }
-
-    protected void Explode()
-    {
-        if(config.explosionRadius!=0)
-        {
-           Collider[] hits= Physics.OverlapSphere(transform.position, config.explosionRadius);
-            foreach(Collider hit in hits)
-            {
-                Health health = hit.GetComponent<Health>();
-                if (health && health.TeamID != damageInfo.caster.TeamID)
-                {
-                    DamageInfo damage = new DamageInfo(damageInfo.caster,
-                        config.explosionDamage, damageInfo.Force,
-                        health.transform.position-transform.position
-                        , damageInfo.stunTime);
-                    health.TakeDamage(damage);
-                }
-            }
-        }
-        foreach(ParticleSystem explosionEffect in explosionEffect)
-        {
-            explosionEffect.gameObject.SetActive(true);
-            explosionEffect.Clear();
-            explosionEffect.Play();
         }
     }
 
@@ -73,17 +46,19 @@ public abstract class Projectile : MonoBehaviour
         ownerPool.Release(gameObject);
     }
 
-    protected void ResetProjectile()
+    public void ResetObject()
     {
         mainProjectile.SetActive(true);
-        foreach (ParticleSystem explosionEffect in explosionEffect)
-        {
-            explosionEffect.gameObject.SetActive(false);
-        }
+        explosion.DisableVFX();
         GetComponentInChildren<Collider>().enabled = true;
         currentLifeTime = config.Lifetime;
     }
-
+    protected void Explode()
+    {
+        DamageInfo explosionDamageInfo = damageInfo;
+        explosionDamageInfo.Damage = config.explosionDamage;
+        explosion.Explode(explosionDamageInfo,transform.position,config.explosionRadius);
+    }
     public void SetPool(ObjectPool<GameObject> owner)
     {
         this.ownerPool = owner;

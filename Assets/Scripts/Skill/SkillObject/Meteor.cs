@@ -1,28 +1,40 @@
-﻿using UnityEngine;
-using UnityEngine.UIElements;
-public class Meteor:Projectile
+﻿using System.Collections;
+using UnityEngine;
+using UnityEngine.Pool;
+using static UnityEngine.Rendering.STP;
+[RequireComponent(typeof(Explosion))]
+public class Meteor:MonoBehaviour, IPoolable
 {
+    [SerializeField] private Transform meteor;
     [SerializeField] Vector3 startPositionOffset;
-    Vector3 direction;
-    private void Start()
+    [SerializeField] private float explosionEffectTime = 1;
+    ObjectPool<GameObject> ownerPool;
+    private Vector3 direction;
+    private Rigidbody rb;
+    private float speed;
+    DamageInfo damageInfo;
+    private Explosion explosion;
+    private float explosionRadius;
+    private void Awake()
     {
         rb = GetComponent<Rigidbody>();
+        explosion = GetComponent<Explosion>();
     }
 
-    public void Initialize(ProjectileConfig projectileConfig,DamageInfo damageInfo,Vector3 targetPosion,float impactTime)
+    public void Initialize(DamageInfo damageInfo,Vector3 targetPosion,float explosionRadius, float impactTime)
     {
         this.damageInfo = damageInfo;
         transform.position = targetPosion + startPositionOffset;
         Vector3 direction = targetPosion- transform.position;
         transform.LookAt(targetPosion);
-        projectileConfig.speed = direction.magnitude / impactTime;
+        speed = direction.magnitude / impactTime;
         this.direction = direction.normalized;
-        base.Initialize(projectileConfig, damageInfo);
+        this.explosionRadius = explosionRadius;
     }
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = direction.normalized * config.speed;
+        rb.linearVelocity = direction.normalized * speed;
     }
 
     private void OnTriggerEnter(Collider other)
@@ -32,5 +44,31 @@ public class Meteor:Projectile
             Explode();
             StartCoroutine(DestroyCoroutine());
         }
+    }
+
+    private void Explode()
+    {
+        explosion.Explode(damageInfo, transform.position,explosionRadius);
+    }
+    private IEnumerator DestroyCoroutine()
+    {
+        speed = 0;
+        meteor.gameObject.SetActive(false);
+        GetComponentInChildren<Collider>().enabled = false;
+        yield return new WaitForSeconds(explosionEffectTime);
+
+        gameObject.SetActive(false);
+        ownerPool.Release(gameObject);
+    }
+    public void SetPool(ObjectPool<GameObject> owner)
+    {
+        this.ownerPool = owner;
+    }
+
+    public void ResetObject()
+    {
+        meteor.gameObject.SetActive(true);
+        explosion.DisableVFX();
+        GetComponentInChildren<Collider>().enabled = true;
     }
 }

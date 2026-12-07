@@ -16,7 +16,7 @@ public class DirectionProjectileSkill: ProjectileSkill
 
     override public void ExcuteStage(SkillCastData castData,int state)
     {
-        GameObject projectileObj = ProjectileManager.Instance.GetProjectile(projectilePrefab);
+        GameObject projectileObj = ObjectPoolManager.Instance.GetObject(projectilePrefab);
         DirectionProjectile projectile= projectileObj.GetComponent<DirectionProjectile>();
         projectileObj.transform.position = castData.projectileOrigin;
         Vector3 direction = castData.targetCastPosition - castData.projectileOrigin;

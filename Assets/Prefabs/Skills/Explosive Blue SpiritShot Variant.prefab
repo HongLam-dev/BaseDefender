@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 672215894789964352, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
+      propertyPath: 'explosionEffect.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8678132584185170705}
     - target: {fileID: 1569707332646440591, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
       propertyPath: m_Name
       value: Explosive Blue SpiritShot Variant
@@ -69,3 +73,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
+--- !u!198 &8678132584185170705 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 4531479289504911136, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}
+  m_PrefabInstance: {fileID: 5083974627779363889}
+  m_PrefabAsset: {fileID: 0}

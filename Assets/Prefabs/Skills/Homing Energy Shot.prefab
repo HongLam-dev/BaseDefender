@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8599259542481455350}
   - component: {fileID: 5874915607184086808}
   - component: {fileID: 8766438992680811370}
+  - component: {fileID: 2533832064372531393}
   m_Layer: 0
   m_Name: Homing Energy Shot
   m_TagString: Untagged
@@ -48,8 +49,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04e2cad3b1d6ea8458608f79cca8acf4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectile
-  explosionEffect:
-  - {fileID: 7981039455586229821}
   mainProjectile: {fileID: 6143668497895831467}
   explosionEffectTime: 2
 --- !u!54 &5874915607184086808
@@ -100,6 +99,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.4, y: 0.4, z: 0.4}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2533832064372531393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4847147812981058935}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1429b25d99e7b49b078da1975c27d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Explosion
+  explosionEffect:
+  - {fileID: 7981039455586229821}
 --- !u!1001 &4366183472540669129
 PrefabInstance:
   m_ObjectHideFlags: 0

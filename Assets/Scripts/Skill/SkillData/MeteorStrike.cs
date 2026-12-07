@@ -18,13 +18,9 @@ public class MeteorStrikeSkill: SkillBase
     public override float EffectiveRange => castRange;
     override public void ExcuteStage(SkillCastData castData, int state)
     {
-        GameObject meteorObj = ProjectileManager.Instance.GetProjectile(meteorPrefab);
+        GameObject meteorObj = ObjectPoolManager.Instance.GetObject(meteorPrefab);
         Meteor meteor = meteorObj.GetComponent<Meteor>();
-        ProjectileConfig projectileConfig=new();
-        projectileConfig.explosionDamage = CalculateDamage(castData.caster.Atk);
-        projectileConfig.explosionRadius = explosionRadius;
-        projectileConfig.maxTravelDistance = 1000;
-        meteor.Initialize(projectileConfig, CalculateDamgeInfo(castData, Vector3.zero), castData.targetCastPosition, impactTime);
+        meteor.Initialize(CalculateDamgeInfo(castData, Vector3.zero), castData.targetCastPosition,explosionRadius, impactTime);
     }
 
     protected override int CalculateDamage(int atk)

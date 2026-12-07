@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1833567515236157230}
   - component: {fileID: 828153196852542437}
   - component: {fileID: 6168293259366687267}
+  - component: {fileID: 888085565421268759}
   m_Layer: 0
   m_Name: Meteor
   m_TagString: Untagged
@@ -49,12 +50,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9326745b9731e3a44883c29dfe83ce2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Meteor
-  explosionEffect:
-  - {fileID: 254331952089271624}
-  - {fileID: 6419334117345278441}
-  mainProjectile: {fileID: 8033553140622293342}
-  explosionEffectTime: 1.5
+  meteor: {fileID: 7889971573203302628}
   startPositionOffset: {x: 5, y: 5, z: 5}
+  explosionEffectTime: 1.5
 --- !u!54 &828153196852542437
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -103,6 +101,21 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5, y: 1.5, z: 1.5}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &888085565421268759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1028091808751103349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1429b25d99e7b49b078da1975c27d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Explosion
+  explosionEffect:
+  - {fileID: 6419334117345278441}
+  - {fileID: 254331952089271624}
 --- !u!1001 &1943282483208764392
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -238,11 +251,6 @@ PrefabInstance:
 --- !u!4 &7889971573203302628 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3370099500693623968, guid: eccbc655050af0b4f81d8db39f84a58e, type: 3}
-  m_PrefabInstance: {fileID: 4880266971278928964}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8033553140622293342 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3226506910322988314, guid: eccbc655050af0b4f81d8db39f84a58e, type: 3}
   m_PrefabInstance: {fileID: 4880266971278928964}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5191182940584823788
