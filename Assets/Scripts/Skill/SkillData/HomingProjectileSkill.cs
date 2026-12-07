@@ -14,7 +14,7 @@ SkillOriginMode.TargetPosition;
     public override float EffectiveRange =>targetingRange;
     override public void ExcuteStage(SkillCastData castData, int state)
     {
-        GameObject projectileObj = ProjectileManager.Instance.GetProjectile(projectilePrefab);
+        GameObject projectileObj = ObjectPoolManager.Instance.GetObject(projectilePrefab);
         HomingProjectile projectile = projectileObj.GetComponent<HomingProjectile>();
         projectileObj.transform.position = castData.projectileOrigin;
         projectile.Initialize(config,CalculateDamgeInfo(castData, Vector3.zero),castData.target,rotationSpeed);
