@@ -31,8 +31,8 @@ public abstract class SkillBase : ScriptableObject
 
 
     [Header("Optional Next Combo")]
-    public SkillBase nextCombo;
-    public float comboWindow;
+    public SkillBase[] NextCombos;
+    public float ComboWindow = 2;
 
     [Header("UI")]
     [SerializeField] private string animationName = "MeleeAttack";

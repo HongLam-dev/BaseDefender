@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour
@@ -57,6 +56,9 @@ public class CharacterMovement : MonoBehaviour
 
     public void Dash(Vector3 direction, float distance, float duration)
     {
+        if (duration == 0)
+            return;
+
         if (dashCoroutine != null)
             StopCoroutine(dashCoroutine);
 

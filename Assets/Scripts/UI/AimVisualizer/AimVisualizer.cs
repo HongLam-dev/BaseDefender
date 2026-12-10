@@ -33,7 +33,7 @@ public class AimVisualizer:MonoBehaviour
                 Draw(
                     combat,
                     input,
-                    combat.Skills[skillIndex].skillData
+                    combat.Skills[skillIndex].CurrentSkillData
                 );
 
             releaseCallbacks[i] = StopDrawing;

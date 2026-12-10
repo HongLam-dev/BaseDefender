@@ -14,16 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BasicMeleeAttack
   stages:
   - 0.5
-  baseDamage: 50
-  force: 200
-  stunTime: 1
   speedMultiplier: 0
   baseCooldown: 1
   TargetingType: 1
-  nextCombo: {fileID: 0}
-  comboWindow: 0
+  NextCombos:
+  - {fileID: 11400000, guid: 6c059104a91b39740919306ad58d99b5, type: 2}
+  - {fileID: 11400000, guid: 1fbb8e40c39aef84d8b15fc94f2d4ece, type: 2}
+  ComboWindow: 3
   animationName: 360MeleeAttack
   icon: {fileID: 302315797, guid: dc3b882b594f1a94780488935eb291d2, type: 3}
+  baseDamage: 50
+  force: 200
+  stunTime: 1
   damageRange: 3
   damageAngle: 360
   vfx: {fileID: 5659259464255105717, guid: c42bf1e2f7bce314b801202904b5374d, type: 3}

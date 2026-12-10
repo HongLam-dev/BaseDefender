@@ -4,24 +4,42 @@ using UnityEngine;
 [System.Serializable]
 public class SkillRuntime
 {
-    public SkillBase skillData;
+    public SkillBase originSkillData;
+    private SkillBase currentSkillData;
     private float cooldownRemaining=0;
     private int currentStage=-1;
     private float timer=0;
+    private int nextComboIndex = 0;
+    public float nextComboWindowTimer = 0;
     private SkillCastData currentCastData;
 
     public float CooldownRemaining => cooldownRemaining;
-    public float SkillCooldown => skillData.BaseCooldown;
+    public float SkillCooldown => originSkillData.BaseCooldown;
 
+
+    public SkillBase CurrentSkillData
+    {
+        get => currentSkillData;
+        set
+        {
+            if (currentSkillData == value)
+                return;
+
+            currentSkillData = value;
+            OnCurrentSkillChanged?.Invoke(currentSkillData);
+        }
+    }
+
+    public event Action<SkillBase> OnCurrentSkillChanged;
     public event Action OnSkillFinish;
 
     public bool CanUse(Vector3 casterPosition, Transform target)
     {
-        if (skillData.RequireTarget())
+        if (currentSkillData.RequireTarget())
         {
             if (!target
                 || !target.GetComponent<Health>()
-                || !skillData.IsTargetInEffectiveRange(Vector3.Distance(casterPosition,target.position))       
+                || !currentSkillData.IsTargetInEffectiveRange(Vector3.Distance(casterPosition,target.position))       
                )
                 return false;
         }
@@ -31,31 +49,40 @@ public class SkillRuntime
     public void Excute(float deltaTime)
     {
         timer += deltaTime;
-        for(int i=0;i<skillData.Stages.Count();i++)
+        for(int i=0;i< currentSkillData.Stages.Count();i++)
         {
-            if(timer>= skillData.Stages[i]&&currentStage<i)
+            if(timer>= currentSkillData.Stages[i]&&currentStage<i)
             {
                 currentStage = i;
-                skillData.ExcuteStage(currentCastData, currentStage);
+                currentSkillData.ExcuteStage(currentCastData, currentStage);
                 return;
             }
         }
-        if (currentStage >= skillData.Stages.Count()-1)
+        if (currentStage >= currentSkillData.Stages.Count()-1)
         {
             Finish();
         }
     }
 
-    public void Cooldown(float deltaTime)
+    public void Tick(float deltaTime)
     {
         if (cooldownRemaining > 0)
         {
             cooldownRemaining -= deltaTime;
         }
+        if(nextComboWindowTimer>0)
+        {
+            nextComboWindowTimer -= deltaTime;
+            if(nextComboWindowTimer<=0)
+            {
+                ResetSkill();
+            }
+        }
     }
 
     public SkillRuntime(SkillBase skillData) {
-        this.skillData = skillData;
+        this.originSkillData = skillData;
+        currentSkillData = skillData;
     }
 
     public void Finish()
@@ -63,11 +90,32 @@ public class SkillRuntime
         timer = 0;
         currentStage = -1; 
         OnSkillFinish?.Invoke();
+        
+        if(originSkillData.NextCombos.Count()>nextComboIndex)
+        {
+            nextComboWindowTimer = originSkillData.ComboWindow;
+            CurrentSkillData = originSkillData.NextCombos[nextComboIndex++];
+        }
+        else
+        {
+            ResetSkill();
+        }
     }
 
     public void StandBy(SkillCastData castData)
     {
+        nextComboWindowTimer = 0;
         this.currentCastData = castData;
-        cooldownRemaining = skillData.BaseCooldown;
+    }
+
+    private void ResetSkill()
+    {
+        if (currentSkillData != originSkillData)
+        {
+            nextComboIndex = 0;
+            nextComboWindowTimer = 0;
+            CurrentSkillData = originSkillData;
+        }
+        cooldownRemaining = originSkillData.BaseCooldown;
     }
 }

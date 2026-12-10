@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GroundSmash
   stages:
   - 0
-  - 1
+  - 0.7
   speedMultiplier: 0
   baseCooldown: 1
   TargetingType: 1
-  nextCombo: {fileID: 0}
-  comboWindow: 0
+  NextCombos: []
+  ComboWindow: 1
   animationName: JumpSmash
   icon: {fileID: -1001495351, guid: dc3b882b594f1a94780488935eb291d2, type: 3}
-  baseDamage: 10
+  baseDamage: 100
   force: 0
-  stunTime: 2
-  jumpDistance: 6
-  jumpDuration: 1
+  stunTime: 1
+  maxJumpDistance: 5
+  jumpDuration: 0.7
   damageRadius: 3
-  smashVFX: {fileID: 0}
+  smashVFX: {fileID: 4227676344319223450, guid: 17c76b66a0e429848bd8575855229567, type: 3}

@@ -15,16 +15,16 @@ MonoBehaviour:
   stages:
   - 0.5
   - 1
+  speedMultiplier: 0
+  baseCooldown: 0.5
+  TargetingType: 1
+  NextCombos: []
+  ComboWindow: 2
+  animationName: MeleeAttack
+  icon: {fileID: 21300000, guid: 8800802127da6354c9066e9ddc69f887, type: 3}
   baseDamage: 30
   force: 80
   stunTime: 0.5
-  speedMultiplier: 0
-  baseCooldown: 1
-  TargetingType: 1
-  nextCombo: {fileID: 0}
-  comboWindow: 0
-  animationName: MeleeAttack
-  icon: {fileID: 21300000, guid: 8800802127da6354c9066e9ddc69f887, type: 3}
   damageRange: 2
   damageAngle: 120
   vfx: {fileID: 0}

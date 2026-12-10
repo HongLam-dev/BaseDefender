@@ -8,14 +8,14 @@ public class NPCCombat:CharacterCombat
     {
         Vector3 closestPoint = targetCollider.ClosestPoint(transform.position);
         float distance = Vector3.Distance(transform.position, closestPoint);
-        if (target==null|| !skill.CanUse(transform.position, target) || !skill.skillData.IsTargetInEffectiveRange(distance))
+        if (target==null|| !skill.CanUse(transform.position, target) || !skill.CurrentSkillData.IsTargetInEffectiveRange(distance))
             return false;
         Rigidbody targetRb = target.GetComponent<Rigidbody>();
         Vector3 targetCastPosition = target.transform.position;
         if (targetRb)
         {
-            targetCastPosition = target.transform.position + skill.skillData.Stages[0] * targetRb.linearVelocity;
-            if(skill.skillData is DirectionProjectileSkill projectileSkill)
+            targetCastPosition = target.transform.position + skill.CurrentSkillData.Stages[0] * targetRb.linearVelocity;
+            if(skill.CurrentSkillData is DirectionProjectileSkill projectileSkill)
             {
                 float t = (targetCastPosition - transform.position).magnitude / projectileSkill.ProjectileSpeed;
                 targetCastPosition = targetCastPosition + t * targetRb.linearVelocity;

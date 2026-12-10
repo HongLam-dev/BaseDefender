@@ -69,7 +69,7 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
     {
         foreach (SkillRuntime skill in runtimeSkills)
         {
-            skill.Cooldown(deltaTime);
+            skill.Tick(deltaTime);
         }
     }
 
@@ -90,7 +90,7 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
             activeSkill.OnSkillFinish += FinishCurrentSkill;
 
             Vector3 direction = targetCastPosition - transform.position;
-            OnBeginUsingSkill?.Invoke(this,new SkillEventArgs( skill.skillData.Animation, direction.normalized,skill.skillData.SpeedMultiplier));
+            OnBeginUsingSkill?.Invoke(this,new SkillEventArgs( skill.CurrentSkillData.Animation, direction.normalized,skill.CurrentSkillData.SpeedMultiplier));
             return true;
         }
         return false;

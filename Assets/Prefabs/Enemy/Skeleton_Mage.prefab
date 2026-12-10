@@ -114,6 +114,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Model
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: c33d4ff039374fb4a933c093caa51808, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8052791189861519797, guid: c33d4ff039374fb4a933c093caa51808, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: -90

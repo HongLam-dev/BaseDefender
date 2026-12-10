@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Earth_Golem
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e5a504a595b72d048aebef0b31466bf8, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 3438196526767402093, guid: e5a504a595b72d048aebef0b31466bf8, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

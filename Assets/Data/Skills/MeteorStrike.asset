@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MeteorStrikeSkill
   stages:
   - 0.4
+  speedMultiplier: 0
+  baseCooldown: 10
+  TargetingType: 1
+  NextCombos: []
+  ComboWindow: 2
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: ff77ae8865682fa429d706a3640f0d36, type: 3}
   baseDamage: 50
   force: 50
   stunTime: 1
-  speedMultiplier: 0
-  baseCooldown: 1
-  TargetingType: 1
-  nextCombo: {fileID: 0}
-  comboWindow: 0
-  animationName: MagicAttack
-  icon: {fileID: 21300000, guid: ff77ae8865682fa429d706a3640f0d36, type: 3}
   meteorPrefab: {fileID: 1028091808751103349, guid: 77289a3d22042034abc0eb919ab26469, type: 3}
   explosionRadius: 3
   impactTime: 0.5
