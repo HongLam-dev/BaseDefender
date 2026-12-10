@@ -13,7 +13,7 @@ public class PlayerCombat : CharacterCombat {
         foreach (Collider hit in hits)
         {
             Health targetHealth = hit.GetComponent<Health>();
-            if (!targetHealth||targetHealth.TeamID==stats.TeamID)
+            if (!targetHealth||targetHealth.TeamID==stats.TeamID||targetHealth.IsDead)
             {
                 continue;
             }
@@ -33,15 +33,15 @@ public class PlayerCombat : CharacterCombat {
 
     public bool TryUseSkillWithManualAim(int skillIndex,Vector2 input)
     {
-        if (skillIndex >= skills.Count())
+        if (skillIndex >= Skills.Count())
             return false;
 
         Transform target = null;
-        float distance = input.magnitude * skills[skillIndex].EffectiveRange;
+        float distance = input.magnitude * Skills[skillIndex].CurrentSkillData.EffectiveRange;
 
         Vector3 direction = new Vector3(input.x, 0f, input.y);
         Vector3 targetPosition = transform.position + direction.normalized * distance;
-        if (runtimeSkills[skillIndex].skillData.RequireTarget())
+        if (Skills[skillIndex].CurrentSkillData.RequireTarget())
         {
             target = FindNearestTargetInRange(targetPosition, findTargetCircleRange);
             if (!target)
@@ -49,19 +49,19 @@ public class PlayerCombat : CharacterCombat {
             targetPosition = target.position;
         }
 
-        return TryUseSkill(runtimeSkills[skillIndex], targetPosition, target);
+        return TryUseSkill(Skills[skillIndex], targetPosition, target);
     }
 
     public bool TryUseSkillWithAutoTarget(int skillIndex)
     {
-        if (skillIndex >= skills.Count())
+        if (skillIndex >= Skills.Count())
             return false;
-        Transform target = FindNearestTargetInRange(transform.position, skills[skillIndex].EffectiveRange);
+        Transform target = FindNearestTargetInRange(transform.position, Skills[skillIndex].CurrentSkillData.EffectiveRange);
         Vector3 targetPosition = transform.position+transform.forward;
         if(target)
         {
             targetPosition = target.position;
         }
-        return TryUseSkill(runtimeSkills[skillIndex], targetPosition, target);
+        return TryUseSkill(Skills[skillIndex], targetPosition, target);
     }
 }

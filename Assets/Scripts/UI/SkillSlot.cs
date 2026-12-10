@@ -10,10 +10,11 @@ public class SkillSlot : MonoBehaviour
     [SerializeField] Image cooldown;
 
     [SerializeField] TMP_Text cooldownTxt;
-
+    [SerializeField] Image comboWindowIndicator;
     public void UpdateCooldownUI(float currentCooldown,float maxCooldown)
     {
         cooldown.fillAmount = currentCooldown / maxCooldown;
+
         if (currentCooldown <= 0)
         { 
             cooldownTxt.gameObject.SetActive(false);
@@ -23,6 +24,10 @@ public class SkillSlot : MonoBehaviour
         cooldownTxt.text = ((int)currentCooldown+1).ToString();
     }
 
+    public void UpdateComboWindowIndicator(float currentTime, float maxTime)
+    {
+        comboWindowIndicator.fillAmount = currentTime / maxTime;
+    }
     public void SetSkill(Sprite icon)
     {
         this.icon.sprite = icon;

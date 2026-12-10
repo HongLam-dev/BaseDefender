@@ -24,12 +24,12 @@ public class EnemyAI : MonoBehaviour
         stats = GetComponent<CharacterStats>();
         health.OnHurt += HandleHurt;
 
-        smallestSkillRange = combat.Skills[0].skillData.EffectiveRange;
+        smallestSkillRange = combat.Skills[0].originSkillData.EffectiveRange;
         foreach (SkillRuntime skill in combat.Skills)
         {
-            if(skill.skillData.EffectiveRange<smallestSkillRange)
+            if(skill.originSkillData.EffectiveRange<smallestSkillRange)
             {
-                smallestSkillRange = skill.skillData.EffectiveRange;
+                smallestSkillRange = skill.originSkillData.EffectiveRange;
             }
         }
     }

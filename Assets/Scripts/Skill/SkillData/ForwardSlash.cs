@@ -1,5 +1,7 @@
 ﻿
+using System;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -8,9 +10,11 @@ using UnityEngine.Rendering;
 )]
 class ForwardSlash:BasicMeleeAttack
 {
-    [SerializeField] float dashDistance = 3f;
-    [SerializeField] float dashDuration = 0.5f;
-    public override float EffectiveRange => dashDistance;
+    [SerializeField] float maxDashDistance = 3f;
+    [SerializeField] float maxDashDuration = 0.5f;
+    [SerializeField] LayerMask characterLayer=8;
+    [SerializeField] float stopRange = 1;
+    public override float EffectiveRange => maxDashDistance;
     override public void ExcuteStage(SkillCastData castData, int state)
     {
         if (state == 0)
@@ -24,15 +28,39 @@ class ForwardSlash:BasicMeleeAttack
     void Dash(SkillCastData castData)
     {
         CharacterMovement movement = castData.caster.CasterTransform.GetComponent<CharacterMovement>();
-        if(movement)
+        if (movement)
         {
             Vector3 direction = castData.targetCastPosition - castData.caster.CasterTransform.position;
+            RaycastHit[] hits = Physics.SphereCastAll(
+                castData.caster.CasterTransform.position,
+                1,
+                direction,
+                maxDashDistance,
+                characterLayer
+            );
+
+            float nearestDistance = maxDashDistance;
+
+            foreach (RaycastHit hit in hits)
+            {
+                Health health = hit.collider.GetComponentInParent<Health>();
+
+                if (health == null)
+                    continue;
+
+                if (health.TeamID == castData.caster.TeamID)
+                    continue;
+
+                nearestDistance = Mathf.Min(nearestDistance, hit.distance);
+            }
+            float dashDistance = Mathf.Max(0f, nearestDistance - stopRange);
+            float dashDuration = maxDashDuration * dashDistance / maxDashDistance;
             movement.Dash(direction, dashDistance, dashDuration);
         }
     }
 
     protected override SkillGeometryData CreateGeometry()
     {
-        return new LineGeometryData(dashDistance,1);
+        return new LineGeometryData(maxDashDistance,1);
     }
 }

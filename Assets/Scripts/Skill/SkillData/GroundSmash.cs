@@ -7,11 +7,11 @@ using UnityEngine;
 )]
 class GroundSmash : DamageSkill
 {
-    [SerializeField] float jumpDistance = 3f;
+    [SerializeField] float maxJumpDistance = 5f;
     [SerializeField] float jumpDuration = 0.5f;
     [SerializeField] float damageRadius = 3f;
     [SerializeField] protected PoolableVFX smashVFX;
-    public override float EffectiveRange => jumpDistance;
+    public override float EffectiveRange => maxJumpDistance;
     public override SkillOriginMode OriginMode => SkillOriginMode.TargetPosition;
     override public void ExcuteStage(SkillCastData castData, int state)
     {
@@ -29,7 +29,7 @@ class GroundSmash : DamageSkill
         if (movement)
         {
             Vector3 direction = castData.targetCastPosition - castData.caster.CasterTransform.position;
-            movement.Dash(direction, jumpDistance, jumpDuration);        
+            movement.Dash(direction,direction.magnitude, jumpDuration);        
         }
     }
 

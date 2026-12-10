@@ -63,19 +63,27 @@ public class PlayerUIController : MonoBehaviour
             }
             else
             {
-                skillSlots[i].gameObject.SetActive(true);
-                skillSlots[i].SetSkill(skills[i].skillData.Icon);
+                int skillIndex=i;
+                skillSlots[skillIndex].gameObject.SetActive(true);
+                skillSlots[skillIndex].SetSkill(skills[skillIndex].originSkillData.Icon);
+                skills[skillIndex].OnCurrentSkillChanged += newSkillData => HandleSkillChange(newSkillData, skillSlots[skillIndex]);
             }
         }
     }
 
-    // Update is called once per frame
     void Update()
     {
         for (int i = 0; i < skills.Count(); i++)
         {
             skillSlots[i].UpdateCooldownUI(skills[i].CooldownRemaining, skills[i].SkillCooldown);
+            if(skills[i].originSkillData.ComboWindow>0)
+                skillSlots[i].UpdateComboWindowIndicator(skills[i].nextComboWindowTimer, skills[i].originSkillData.ComboWindow);
         }
+    }
+
+    void HandleSkillChange(SkillBase newSkillData,SkillSlot skillSlot)
+    {
+        skillSlot.SetSkill(newSkillData.Icon);
     }
 
     private void ClearResourceUI()
