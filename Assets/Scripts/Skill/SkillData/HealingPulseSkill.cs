@@ -22,12 +22,12 @@ public class HealingPulseSkill : TargetedSkill
 
         HealingPulse healingPulse = healObject.GetComponent<HealingPulse>();
         Health target = castData.target.GetComponent<Health>();
-        healingPulse.Initialize(CalculateDamage(castData.caster.Atk),healInterval,healTime,target);
+        healingPulse.Initialize(CalculateHealAmount(castData.caster),healInterval,healTime,target);
     }
 
-    protected override int CalculateDamage(int atk)
+    protected int CalculateHealAmount(ISkillCaster caster)
     {
-        return baseDamage;
+        return caster.Atk;
     }
 
 }

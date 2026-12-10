@@ -12,16 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4af56d5ae6e7d34a923f667bb1794b7, type: 3}
   m_Name: MeteorStrike
   m_EditorClassIdentifier: Assembly-CSharp::MeteorStrikeSkill
-  animation: MagicAttack
   stages:
-  - 0.2
-  baseDamage: 10
+  - 0.4
+  baseDamage: 50
   force: 50
   stunTime: 1
-  baseCooldown: 1
   speedMultiplier: 0
-  icon: {fileID: 21300000, guid: ff77ae8865682fa429d706a3640f0d36, type: 3}
+  baseCooldown: 1
   TargetingType: 1
+  nextCombo: {fileID: 0}
+  comboWindow: 0
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: ff77ae8865682fa429d706a3640f0d36, type: 3}
   meteorPrefab: {fileID: 1028091808751103349, guid: 77289a3d22042034abc0eb919ab26469, type: 3}
   explosionRadius: 3
   impactTime: 0.5

@@ -12,20 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f1f858124ba1c248bdce56ee6bc89d1, type: 3}
   m_Name: WatchTowerProjectile
   m_EditorClassIdentifier: Assembly-CSharp::SimpleProjectileSkill
-  animation: MagicAttack
   stages:
   - 0.2
   baseDamage: 50
   force: 50
   stunTime: 0.5
-  baseCooldown: 4.5
   speedMultiplier: 0
-  icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
+  baseCooldown: 4.5
   TargetingType: 1
+  nextCombo: {fileID: 0}
+  comboWindow: 0
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
   config:
     penetrateObjects: 1
-    explodeRadius: 0
-    explodeDamage: 0
+    explosionRadius: 0
+    explosionDamage: 0
     speed: 15
     maxTravelDistance: 10
   projectilePrefab: {fileID: 1569707332646440591, guid: 4ad523f3183b3ee4fa74937b59b81e61, type: 3}

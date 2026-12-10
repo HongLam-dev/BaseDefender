@@ -5,41 +5,33 @@ using static Unity.VectorGraphics.VectorUtils;
 using static UnityEngine.UI.Image;
 
 [CreateAssetMenu( fileName = "NewSkill",
-    menuName = "Game/Skills/MeleAttack"
+    menuName = "Game/Skills/MeleeAttack"
 )]
-class BasicMeleeAttack : SkillBase
+class BasicMeleeAttack : DamageSkill
 {
-    [SerializeField] float damageRange=2.0f;
-    [SerializeField] float damageAngle = 120f;
+
+    [Header("Melee Attack settings")]
+    [SerializeField] protected float damageRange=2.0f;
+    [SerializeField] protected float damageAngle = 120f;
+    [SerializeField] protected PoolableVFX vfx;
     public override SkillOriginMode OriginMode =>
     SkillOriginMode.Caster;
     public override float EffectiveRange => damageRange;
     override public void ExcuteStage(SkillCastData castData, int state)
-    {    
-        Collider[] colliders = Physics.OverlapSphere(
-        castData.caster.CasterTransform.position,
-        geometry.GetBoundingRadius()
-        );
-
-        foreach (Collider col in colliders)
+    {
+        ForwardAttack(castData);
+        if (vfx)
         {
-            if (col is MeshCollider mesh && !mesh.convex)
-                continue;
-
-            Health health = col.GetComponent<Health>();
-            if (health)
-            {
-                Vector3 castDirection = castData.targetCastPosition - castData.caster.CasterTransform.position;
-                Vector3 closestPoint = col.ClosestPoint(castData.caster.CasterTransform.position);
-                if (!geometry.Contains(
-                    castData.caster.CasterTransform.position,
-                    castDirection,
-                    closestPoint))
-                    continue;
-                Vector3 hitDirection = col.transform.position - castData.caster.CasterTransform.position;
-                health.TakeDamage(CalculateDamgeInfo(castData, hitDirection));
-            }
+            GameObject vfxObject = ObjectPoolManager.Instance.GetObject(vfx.gameObject);
+            PoolableVFX pooledVFX = vfxObject.GetComponent<PoolableVFX>();
+            vfxObject.transform.position = castData.caster.CasterTransform.position;
+            pooledVFX.Play();
         }
+    }
+
+    protected void ForwardAttack(SkillCastData castData)
+    {
+        DealDameInGeometry(castData, castData.caster.CasterTransform.position);
     }
 
     protected override int CalculateDamage(int atk)

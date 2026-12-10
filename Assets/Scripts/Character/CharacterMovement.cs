@@ -1,10 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
+using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
-
 
 public class CharacterMovement : MonoBehaviour
 {
@@ -15,6 +12,7 @@ public class CharacterMovement : MonoBehaviour
     protected Vector3 moveDirection=Vector3.zero;
     protected Rigidbody rb;
     private Vector3 movementVelocity;
+    private Coroutine dashCoroutine;
 
     protected virtual void Start()
     {
@@ -37,7 +35,7 @@ public class CharacterMovement : MonoBehaviour
         speedMultiplier = 0;
     }
 
-    public void ApplyKnockback(Vector3 direction, float force)
+    public void AddExternalForce(Vector3 direction, float force)
     {
         externalVelocity += direction.normalized * force;
     }
@@ -57,4 +55,30 @@ public class CharacterMovement : MonoBehaviour
         speedMultiplier = multiplier;
     }
 
+    public void Dash(Vector3 direction, float distance, float duration)
+    {
+        if (dashCoroutine != null)
+            StopCoroutine(dashCoroutine);
+
+        moveDirection = direction.normalized;
+
+        float speed = distance / duration;
+        float speedMultiplier = speed / moveSpeed;
+
+        dashCoroutine = StartCoroutine(
+            DashCoroutine(speedMultiplier, duration)
+        );
+    }
+
+    private IEnumerator DashCoroutine(float speedMultiplier, float duration)
+    {
+        SetSpeedMultiplier(speedMultiplier);
+
+        yield return new WaitForSeconds(duration);
+
+        moveDirection = Vector3.zero;
+        SetSpeedMultiplier(1);
+
+        dashCoroutine = null;
+    }
 }
