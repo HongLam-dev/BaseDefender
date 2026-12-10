@@ -92,7 +92,7 @@ public class Character: MonoBehaviour
 
     protected void HandleHurt(DamageInfo damageInfo)
     {
-        movement.ApplyKnockback(damageInfo.knockBackDirection.normalized, damageInfo.Force *stats.knockBackMultiplier);
+        movement.AddExternalForce(damageInfo.knockBackDirection.normalized, damageInfo.Force *stats.knockBackMultiplier);
         float stunTime = damageInfo.stunTime * stats.stunMultiplier;
         if(stunTime > 0.01)
         {

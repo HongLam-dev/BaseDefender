@@ -12,20 +12,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6b76e03369c98da43bcd5d9e79dd03cd, type: 3}
   m_Name: HomingEnergyShot
   m_EditorClassIdentifier: Assembly-CSharp::HomingProjectileSkill
-  animation: MagicAttack
   stages:
   - 0.2
   baseDamage: 25
   force: 0
   stunTime: 0
-  baseCooldown: 5
   speedMultiplier: 0
-  icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
+  baseCooldown: 5
   TargetingType: 2
+  nextCombo: {fileID: 0}
+  comboWindow: 0
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: 6a71b6674d69d6840a4b7eca26256231, type: 3}
   config:
     penetrateObjects: 0
-    explodeRadius: 3
-    explodeDamage: 3
+    explosionRadius: 0
+    explosionDamage: 0
     speed: 10
     maxTravelDistance: 100
   projectilePrefab: {fileID: 4847147812981058935, guid: 429a7b262b3fe2d4ea628d28927c13e5, type: 3}

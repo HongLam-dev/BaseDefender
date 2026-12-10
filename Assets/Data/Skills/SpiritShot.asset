@@ -12,22 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f1f858124ba1c248bdce56ee6bc89d1, type: 3}
   m_Name: SpiritShot
   m_EditorClassIdentifier: Assembly-CSharp::SimpleProjectileSkill
-  animation: MagicAttack
   stages:
-  - 0.4
+  - 0.5
   baseDamage: 10
   force: 50
   stunTime: 0.5
-  baseCooldown: 2
   speedMultiplier: 0
-  icon: {fileID: 21300000, guid: f43a73714138980478c0758a5e9a3cf5, type: 3}
+  baseCooldown: 2
   TargetingType: 1
+  nextCombo: {fileID: 0}
+  comboWindow: 0
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: f43a73714138980478c0758a5e9a3cf5, type: 3}
   config:
     penetrateObjects: 1
-    explodeRadius: 0
-    explodeDamage: 0
+    explosionRadius: 0
+    explosionDamage: 0
     speed: 15
-    maxTravelDistance: 15
+    maxTravelDistance: 12
   projectilePrefab: {fileID: 2951712672721262034, guid: 846caf16a76bb2c47baf31f67cdbae24, type: 3}
   destroyOnHit: 1
   projectileSize: 1

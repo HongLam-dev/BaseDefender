@@ -17,6 +17,7 @@ public abstract class Projectile : MonoBehaviour, IPoolable
     {
         this.config = config;
         this.damageInfo = damageInfo;
+        currentLifeTime = config.Lifetime;
     }
 
     void Awake()
@@ -28,10 +29,13 @@ public abstract class Projectile : MonoBehaviour, IPoolable
     // Update is called once per frame
     void Update()
     {
-        currentLifeTime -= Time.deltaTime;
-        if (currentLifeTime <= 0)
+        if(currentLifeTime>0)
         {
-            StartCoroutine(DestroyCoroutine());
+            currentLifeTime -= Time.deltaTime;
+            if (currentLifeTime <= 0)
+            {
+                StartCoroutine(DestroyCoroutine());
+            }
         }
     }
 
@@ -41,7 +45,6 @@ public abstract class Projectile : MonoBehaviour, IPoolable
         mainProjectile.SetActive(false);
         GetComponentInChildren<Collider>().enabled = false;
         yield return new WaitForSeconds(explosionEffectTime);
-
         gameObject.SetActive(false);
         ownerPool.Release(gameObject);
     }

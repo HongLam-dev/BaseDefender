@@ -8,13 +8,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 418076169037821961, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.16
+      objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.35
+      value: 35.7
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.16
+      value: 1.77
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalPosition.z
@@ -22,15 +26,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.026176924
+      value: 0.6813599
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.99965733
+      value: -0.73194855
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalRotation.z
@@ -42,23 +46,63 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -183
+      value: -94.1
       objectReference: {fileID: 0}
     - target: {fileID: 1996922165705618866, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2117858347963794377, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_BaseOffset
+      value: 1.21
+      objectReference: {fileID: 0}
     - target: {fileID: 4114031170590508003, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: teamID
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4387121236211226234, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4589061455289473302, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_Name
       value: Skeleton_Minion
       objectReference: {fileID: 0}
+    - target: {fileID: 4589061455289473302, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 4612120146192150799, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Size.y
+      value: 2.1050081
+      objectReference: {fileID: 0}
+    - target: {fileID: 4612120146192150799, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Center.y
+      value: 1.0660267
+      objectReference: {fileID: 0}
+    - target: {fileID: 4699326234747633671, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: TeamID
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4699326234747633671, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: MaxHealth
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631587916531827460, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Size.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7631587916531827460, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Center.y
+      value: -0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 9078007496748412960, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
       propertyPath: m_Constraints
       value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 9156896813656285368, guid: 64fe153cdd196514696167e18e1358c2, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
