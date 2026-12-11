@@ -21,7 +21,7 @@ public class MeteorStrikeSkill: DamageSkill
     {
         GameObject meteorObj = ObjectPoolManager.Instance.GetObject(meteorPrefab);
         Meteor meteor = meteorObj.GetComponent<Meteor>();
-        meteor.Initialize(CalculateDamgeInfo(castData, Vector3.zero), castData.targetCastPosition,explosionRadius, impactTime);
+        meteor.Initialize(CalculateDamgeInfo(castData.caster, Vector3.zero), castData.targetCastPosition,explosionRadius, impactTime);
     }
 
     protected override int CalculateDamage(int atk)

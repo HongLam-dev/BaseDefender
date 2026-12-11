@@ -26,8 +26,8 @@ MonoBehaviour:
   force: 120
   stunTime: 1.5
   damageRange: 2
-  damageAngle: 270
-  vfx: {fileID: 0}
+  damageAngle: 200
+  vfx: {fileID: 780232824070620141, guid: 8f767d0b23c8e3b4cb2ead5380b1074d, type: 3}
   maxDashDistance: 5
   maxDashDuration: 0.5
   characterLayer:
