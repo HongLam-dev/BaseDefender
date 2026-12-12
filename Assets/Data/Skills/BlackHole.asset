@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 900869ad95d1c5d4f9466e45e2109d60, type: 3}
+  m_Name: BlackHole
+  m_EditorClassIdentifier: Assembly-CSharp::BlackHoleSkill
+  stages:
+  - 0.4
+  speedMultiplier: 0
+  baseCooldown: 1
+  TargetingType: 1
+  NextCombos: []
+  ComboWindow: 2
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: 6c2d902a02ee85e4f96414aa79bbab8d, type: 3}
+  baseDamage: 10
+  force: 0
+  stunTime: 0
+  maxCastDistance: 8
+  blackHoleDuration: 5
+  effectRadius: 4
+  damageInterval: 0.5
+  pullForce: 100
+  blackHolePrefab: {fileID: 7743319306405626385, guid: cffb687a6c99c6444816759e1bf5e47a, type: 3}
