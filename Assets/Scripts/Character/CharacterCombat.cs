@@ -75,10 +75,17 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
 
     public void FinishCurrentSkill()
     {
-        if (activeSkill==null)
-            return;
         OnSkillFinish?.Invoke();
+        activeSkill.OnSkillFinish -= FinishCurrentSkill;
         activeSkill = null;   
+    }
+
+    public void InteruptCurrentSkill()
+    {
+        if (activeSkill == null)
+            return;
+        activeSkill.Interupt(); 
+        FinishCurrentSkill();
     }
 
     public virtual bool TryUseSkill(SkillRuntime skill,Vector3 targetCastPosition, Transform target=null)
