@@ -62,7 +62,7 @@ public class Character: MonoBehaviour
                 worker.StopWorking();
             movement.Stop();
             movement.SetSpeedMultiplier(0);
-            combat.FinishCurrentSkill();
+            combat.InteruptCurrentSkill();
             OnStunned?.Invoke();
         }
         this.stunTime = math.max(this.stunTime, stunTime);

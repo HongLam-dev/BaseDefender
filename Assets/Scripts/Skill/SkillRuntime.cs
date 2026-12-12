@@ -118,4 +118,11 @@ public class SkillRuntime
         }
         cooldownRemaining = originSkillData.BaseCooldown;
     }
+
+    public void Interupt()
+    {
+        timer = 0;
+        currentStage = -1;
+        ResetSkill();
+    }
 }
