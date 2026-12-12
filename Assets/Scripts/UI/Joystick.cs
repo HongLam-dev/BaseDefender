@@ -10,7 +10,7 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
     public float Vertical { get { return (snapY) ? SnapFloat(input.y, AxisOptions.Vertical) : input.y; } }
     public Vector2 Direction { get { return new Vector2(Horizontal, Vertical); } }
     public event Action<Vector2> OnJoystickDrag;
-    public event Action<Vector2> OnReleaseDrag;
+    public event Action<Vector2, Vector2> OnJoystickReleased;
 
     public event Action<Vector2> OnDisabled;
     public event Action OnTap;
@@ -154,7 +154,7 @@ public class Joystick : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoint
             }
             else
             {
-                OnReleaseDrag?.Invoke(lastDirection);
+                OnJoystickReleased?.Invoke(eventData.position,lastDirection);
                 lastDirection = Vector3.zero;
             }
         }

@@ -2,20 +2,25 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using UnityEngine.Windows;
 
 public class InputManager : MonoBehaviour
 {
     public Joystick[] skillJoysticks;
 
     [SerializeField] Joystick movementJoystick;
-    
+    [SerializeField] 
     public Transform player;
 
     private Character playerCharacter;
     private PlayerMovement movement;
     private PlayerCombat combat;
     private bool skillInputDisabled = false;
-
+    [SerializeField] private GraphicRaycaster graphicRaycaster;
+    [SerializeField] private EventSystem eventSystem;
+    [SerializeField] private GameObject cancelButton;
     private void Start()
     {
         playerCharacter = player.GetComponent<Character>();
@@ -23,8 +28,8 @@ public class InputManager : MonoBehaviour
         movement = player.GetComponent<PlayerMovement>();
 
         movementJoystick.OnJoystickDrag += movement.OnMove;
-        movementJoystick.OnReleaseDrag += movement.OnIdle;
-        movementJoystick.OnDisabled += movement.OnIdle;
+        movementJoystick.OnJoystickReleased += HandleMovementJoystickRelease;
+        movementJoystick.OnDisabled += lastDirection=>HandleMovementJoystickRelease(Vector2.zero,lastDirection);
 
         playerCharacter.OnStunned += DisableInput;
         playerCharacter.OnStunRecover += EnableInput;
@@ -36,12 +41,15 @@ public class InputManager : MonoBehaviour
         {                 
             int skillIndex = i;
 
-            skillJoysticks[i].OnReleaseDrag +=
-                input => combat.TryUseSkillWithManualAim(skillIndex, input);
+            skillJoysticks[i].OnJoystickReleased +=
+                (releasePosition,direction) => HandleSkillJoystickRelease(skillIndex,releasePosition,direction);
 
             skillJoysticks[i].OnTap +=
                 () => combat.TryUseSkillWithAutoTarget(skillIndex);
+            skillJoysticks[i].OnJoystickDrag += HandleSkillJoystickDrag;
         }
+
+        cancelButton.gameObject.SetActive(false);
     }
 
     private void DisableInput()
@@ -75,5 +83,44 @@ public class InputManager : MonoBehaviour
             skillInputDisabled = false;
             EnableInput();
         }
+    }
+
+    private void HandleSkillJoystickRelease(int joystickIndex,Vector2 releasePosition, Vector2 direction)
+    {
+        if (!IsOverCancelButton(releasePosition))
+            combat.TryUseSkillWithManualAim(joystickIndex, direction);
+        cancelButton.gameObject.SetActive(false);
+    }
+
+    private void HandleMovementJoystickRelease(Vector2 releasePosition,Vector2 lastDirection)
+    {
+        movement.OnIdle();
+    }
+
+    private bool IsOverCancelButton(Vector2 screenPosition)
+    {
+        PointerEventData eventData = new(eventSystem)
+        {
+            position = screenPosition
+        };
+
+        List<RaycastResult> results = new();
+        eventSystem.RaycastAll(eventData, results);
+
+        foreach (var result in results)
+        {
+            if (result.gameObject == cancelButton ||
+                result.gameObject.transform.IsChildOf(cancelButton.transform))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void HandleSkillJoystickDrag(Vector2 direction)
+    {
+        cancelButton.gameObject.SetActive(true);
     }
 }

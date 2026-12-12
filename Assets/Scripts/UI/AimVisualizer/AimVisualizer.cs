@@ -12,7 +12,7 @@ public class AimVisualizer:MonoBehaviour
     private BaseAimShapeVisualizer activeVisualizer;
     private PlayerCombat combat;
     private Action<Vector2>[] dragCallbacks;
-    private Action<Vector2>[] releaseCallbacks;
+    private Action<Vector2, Vector2>[] releaseCallbacks;
     private Action<Vector2>[] disabledCallbacks;
 
     private void Start()
@@ -22,7 +22,7 @@ public class AimVisualizer:MonoBehaviour
         int count = combat.Skills.Count;
 
         dragCallbacks = new Action<Vector2>[count];
-        releaseCallbacks = new Action<Vector2>[count];
+        releaseCallbacks = new Action<Vector2,Vector2>[count];
         disabledCallbacks = new Action<Vector2>[count];
 
         for (int i = 0; i < count; i++)
@@ -37,10 +37,10 @@ public class AimVisualizer:MonoBehaviour
                 );
 
             releaseCallbacks[i] = StopDrawing;
-            disabledCallbacks[i] = StopDrawing;
+            disabledCallbacks[i] = lastDirection=> StopDrawing(Vector2.zero,lastDirection);
 
             inputManager.skillJoysticks[i].OnJoystickDrag += dragCallbacks[i];
-            inputManager.skillJoysticks[i].OnReleaseDrag += releaseCallbacks[i];
+            inputManager.skillJoysticks[i].OnJoystickReleased += releaseCallbacks[i];
             inputManager.skillJoysticks[i].OnDisabled += disabledCallbacks[i];
         }
     }
@@ -88,7 +88,7 @@ public class AimVisualizer:MonoBehaviour
         rangeCircle.transform.position = new Vector3(caster.CasterTransform.position.x, activeVisualizer.transform.position.y, caster.CasterTransform.position.z);
     }
 
-    private void StopDrawing(Vector2 lastInput)
+    private void StopDrawing(Vector2 releasePosition,Vector2 lastInput)
     {
         rangeCircle.gameObject.SetActive(false);
         if(activeVisualizer)
@@ -104,7 +104,7 @@ public class AimVisualizer:MonoBehaviour
         for (int i = 0; i < dragCallbacks.Length; i++)
         {
             inputManager.skillJoysticks[i].OnJoystickDrag -= dragCallbacks[i];
-            inputManager.skillJoysticks[i].OnReleaseDrag -= releaseCallbacks[i];
+            inputManager.skillJoysticks[i].OnJoystickReleased -= releaseCallbacks[i];
             inputManager.skillJoysticks[i].OnDisabled -= disabledCallbacks[i];
         }
     }
