@@ -26,11 +26,12 @@ MonoBehaviour:
   force: 120
   stunTime: 1.5
   damageRange: 2
-  damageAngle: 270
-  vfx: {fileID: 0}
+  damageAngle: 180
+  vfx: {fileID: 780232824070620141, guid: 8f767d0b23c8e3b4cb2ead5380b1074d, type: 3}
   maxDashDistance: 5
   maxDashDuration: 0.5
   characterLayer:
     serializedVersion: 2
     m_Bits: 256
   stopRange: 1
+  dashTrail: {fileID: 393302875235741989, guid: 101a8868c1adc5b40bdaf7526f47b7b5, type: 3}

@@ -27,6 +27,13 @@ public class ObjectPoolManager : MonoBehaviour
         return pools[prefab].Get();
     }
 
+    public GameObject GetVFX(PoolableVFX vfxPrefab,float intendedLifeTime)
+    {
+        GameObject vfx = GetObject(vfxPrefab.gameObject);
+        vfx.GetComponent<PoolableVFX>().SetLifeTime(intendedLifeTime);
+        return vfx;
+    }
+
     protected ObjectPool<GameObject> CreatePool(GameObject prefab)
     {
         ObjectPool<GameObject> pool = null;

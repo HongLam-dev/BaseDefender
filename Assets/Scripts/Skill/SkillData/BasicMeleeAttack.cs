@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.Design.Serialization;
 using Unity.VisualScripting;
 using UnityEngine;
 using static Unity.VectorGraphics.VectorUtils;
@@ -13,25 +14,34 @@ class BasicMeleeAttack : DamageSkill
     [Header("Melee Attack settings")]
     [SerializeField] protected float damageRange=2.0f;
     [SerializeField] protected float damageAngle = 120f;
-    [SerializeField] protected PoolableVFX vfx;
     public override SkillOriginMode OriginMode =>
     SkillOriginMode.Caster;
     public override float EffectiveRange => damageRange;
+
+    [Header("Optional VFX")]
+    [SerializeField] protected PoolableVFX vfx;
     override public void ExcuteStage(SkillCastData castData, int state)
     {
-        ForwardAttack(castData);
-        if (vfx)
-        {
-            GameObject vfxObject = ObjectPoolManager.Instance.GetObject(vfx.gameObject);
-            PoolableVFX pooledVFX = vfxObject.GetComponent<PoolableVFX>();
-            vfxObject.transform.position = castData.caster.CasterTransform.position;
-            pooledVFX.Play();
-        }
+        ForwardAttack(castData,geometry);
     }
 
-    protected void ForwardAttack(SkillCastData castData)
+    protected void ForwardAttack(SkillCastData castData,SkillGeometryData geometryData)
     {
-        DealDameInGeometry(castData, castData.caster.CasterTransform.position);
+        Transform casterTransform = castData.caster.CasterTransform;
+        DealDameInGeometry(castData.caster, casterTransform.position,casterTransform.forward,geometryData);
+        TryCreateSlashVFX(casterTransform);
+    }
+
+    protected void TryCreateSlashVFX(Transform casterTransform)
+    {
+        if (vfx)
+        {
+            GameObject vfxObject = ObjectPoolManager.Instance.GetVFX(vfx, 1);
+            PoolableVFX pooledVFX = vfxObject.GetComponent<PoolableVFX>();
+            vfxObject.transform.position = casterTransform.position;
+            vfxObject.transform.eulerAngles = new Vector3(0, casterTransform.eulerAngles.y, 0);
+            pooledVFX.Play();
+        }
     }
 
     protected override int CalculateDamage(int atk)

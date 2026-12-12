@@ -15,7 +15,7 @@ MonoBehaviour:
   stages:
   - 0.4
   speedMultiplier: 0
-  baseCooldown: 10
+  baseCooldown: 1
   TargetingType: 1
   NextCombos: []
   ComboWindow: 2

@@ -36,10 +36,10 @@ class GroundSmash : DamageSkill
     void Smash(SkillCastData castData)
     {
         Vector3 casterPosition = castData.caster.CasterTransform.position;
-        DealDameInGeometry(castData, casterPosition);
+        DealDameInGeometry(castData.caster, casterPosition,Vector3.zero,geometry);
         if (smashVFX)
         {
-            GameObject vfxObject = ObjectPoolManager.Instance.GetObject(smashVFX.gameObject);
+            GameObject vfxObject = ObjectPoolManager.Instance.GetVFX(smashVFX,1);
             PoolableVFX pooledVFX = vfxObject.GetComponent<PoolableVFX>();
             vfxObject.transform.position = new Vector3(casterPosition.x,0,casterPosition.z);
             pooledVFX.Play();

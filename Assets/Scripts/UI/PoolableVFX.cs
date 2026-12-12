@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Pool;
 public class PoolableVFX :MonoBehaviour, IPoolable
 {
+    float remainingLifeTime;
     ObjectPool<GameObject> ownerPool;
     [SerializeField] ParticleSystem[] particleSystems;
     public void SetPool(ObjectPool<GameObject> owner)
@@ -22,5 +23,16 @@ public class PoolableVFX :MonoBehaviour, IPoolable
         {
             particle.Play();
         }
+    }
+    private void Update()
+    {
+        remainingLifeTime -= Time.deltaTime;
+        if (remainingLifeTime <= 0)
+            ownerPool.Release(gameObject);
+    }
+
+    public void SetLifeTime(float lifeTime)
+    {
+        this.remainingLifeTime = lifeTime;
     }
 }

@@ -2,10 +2,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Pool;
-using static UnityEngine.GraphicsBuffer;
-using static UnityEngine.Rendering.STP;
-
 public class DirectionProjectile : Projectile
 {
     private Vector3 direction;

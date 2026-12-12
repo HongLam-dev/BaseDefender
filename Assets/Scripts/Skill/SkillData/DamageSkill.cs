@@ -8,22 +8,22 @@ public abstract class DamageSkill:SkillBase
     [SerializeField] protected int force = 1;
     [SerializeField] protected float stunTime;
 
-    protected virtual DamageInfo CalculateDamgeInfo(SkillCastData castData, Vector3 hitDirection)
+    protected virtual DamageInfo CalculateDamgeInfo(ISkillCaster caster, Vector3 hitDirection)
     {
-        return new DamageInfo(castData.caster,
-            CalculateDamage(castData.caster.Atk),
-            force + castData.caster.KnockBackForce,
+        return new DamageInfo(caster,
+            CalculateDamage(caster.Atk),
+            force + caster.KnockBackForce,
             hitDirection, stunTime
             );
     }
     protected abstract int CalculateDamage(int atk);
 
-    protected void DealDameInGeometry(SkillCastData castData, Vector3 position)
+    protected void DealDameInGeometry(ISkillCaster caster, Vector3 position,Vector3 direction,SkillGeometryData geometryData)
     {
 
         Collider[] colliders = Physics.OverlapSphere(
       position,
-      geometry.GetBoundingRadius());
+      geometryData.GetBoundingRadius());
 
         foreach (Collider col in colliders)
         {
@@ -33,15 +33,14 @@ public abstract class DamageSkill:SkillBase
             Health health = col.GetComponent<Health>();
             if (health)
             {
-                Vector3 castDirection = castData.caster.CasterTransform.forward;
                 Vector3 closestPoint = col.ClosestPoint(position);
-                if (!geometry.Contains(
+                if (!geometryData.Contains(
                     position,
-                    castDirection,
+                    direction,
                     closestPoint))
                     continue;
                 Vector3 hitDirection = col.transform.position - position;
-                health.TakeDamage(CalculateDamgeInfo(castData, hitDirection));
+                health.TakeDamage(CalculateDamgeInfo(caster, hitDirection));
             }
         }
     }

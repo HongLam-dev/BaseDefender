@@ -25,7 +25,7 @@ public class DirectionProjectileSkill: ProjectileSkill
             direction = castData.caster.CasterTransform.forward;
         
         projectile.transform.localScale = Vector3.one;
-        projectile.Initialize(config,CalculateDamgeInfo(castData, direction),direction,destroyOnHit);
+        projectile.Initialize(config,CalculateDamgeInfo(castData.caster, direction),direction,destroyOnHit);
     }
 
     protected override int CalculateDamage(int atk)

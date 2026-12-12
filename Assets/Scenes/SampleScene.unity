@@ -1746,6 +1746,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1156065974}
     m_Modifications:
+    - target: {fileID: 321776432170165962, guid: 54300a9d0f5173b4d9f0eb7191888d8c, type: 3}
+      propertyPath: CCMultiplier
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 321776432170165962, guid: 54300a9d0f5173b4d9f0eb7191888d8c, type: 3}
+      propertyPath: KnockBackForce
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6842673842291889023, guid: 54300a9d0f5173b4d9f0eb7191888d8c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9.4509
@@ -2211,7 +2219,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6138991474130714741, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: MaxHealth
-      value: 300
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7637761710601646162, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Constraints
@@ -2528,7 +2536,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6138991474130714741, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: MaxHealth
-      value: 300
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7637761710601646162, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Constraints
@@ -3101,7 +3109,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &806039443
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4350,7 +4358,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6138991474130714741, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: MaxHealth
-      value: 300
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 7637761710601646162, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Constraints
@@ -8657,6 +8665,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1854404597502203402, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
+      propertyPath: 'skills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: c9f96498022e2a041a1037d920c3c4c7, type: 2}
     - target: {fileID: 3146564113389279588, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Name
       value: Skeleton_minion
@@ -8879,7 +8891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.7560247
+      value: -0.749129
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalRotation.x
@@ -8887,7 +8899,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.65454316
+      value: -0.6624242
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalRotation.z
@@ -8899,7 +8911,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: -278.23
+      value: -277.03
       objectReference: {fileID: 0}
     - target: {fileID: 1031759946001781540, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
@@ -8920,11 +8932,11 @@ PrefabInstance:
     - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: 'skills.Array.data[1]'
       value: 
-      objectReference: {fileID: 11400000, guid: 8d70e9ea294f8f04097ed3a602339d85, type: 2}
+      objectReference: {fileID: 11400000, guid: 9c34c3dbcea8c3f4aa4a984d1d2449df, type: 2}
     - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: 'skills.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 9c34c3dbcea8c3f4aa4a984d1d2449df, type: 2}
+      objectReference: {fileID: 11400000, guid: ae75312fb8dce9345ac8b203476fdd9b, type: 2}
     - target: {fileID: 7874920329767137306, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_Name
       value: Barbarian
@@ -9003,6 +9015,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Skeleton_Mage
       objectReference: {fileID: 0}
+    - target: {fileID: 7241457542978273160, guid: 1e4ed2d39cc8337468bd228b1bb2c05b, type: 3}
+      propertyPath: skills.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241457542978273160, guid: 1e4ed2d39cc8337468bd228b1bb2c05b, type: 3}
+      propertyPath: 'skills.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 9c34c3dbcea8c3f4aa4a984d1d2449df, type: 2}
     - target: {fileID: 8246599141786262594, guid: 1e4ed2d39cc8337468bd228b1bb2c05b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -23.7709

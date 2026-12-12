@@ -17,7 +17,7 @@ SkillOriginMode.TargetPosition;
         GameObject projectileObj = ObjectPoolManager.Instance.GetObject(projectilePrefab);
         HomingProjectile projectile = projectileObj.GetComponent<HomingProjectile>();
         projectileObj.transform.position = castData.projectileOrigin;
-        projectile.Initialize(config,CalculateDamgeInfo(castData, Vector3.zero),castData.target,rotationSpeed);
+        projectile.Initialize(config,CalculateDamgeInfo(castData.caster, Vector3.zero),castData.target,rotationSpeed);
     }
 
     protected override int CalculateDamage(int atk)
