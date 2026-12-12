@@ -15,7 +15,7 @@ MonoBehaviour:
   stages:
   - 0.5
   speedMultiplier: 0
-  baseCooldown: 1
+  baseCooldown: 15
   TargetingType: 1
   NextCombos:
   - {fileID: 11400000, guid: 6c059104a91b39740919306ad58d99b5, type: 2}

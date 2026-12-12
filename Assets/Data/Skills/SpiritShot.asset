@@ -14,16 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleProjectileSkill
   stages:
   - 0.5
+  speedMultiplier: 0
+  baseCooldown: 3
+  TargetingType: 1
+  NextCombos: []
+  ComboWindow: 2
+  animationName: MagicAttack
+  icon: {fileID: 21300000, guid: f43a73714138980478c0758a5e9a3cf5, type: 3}
   baseDamage: 10
   force: 50
   stunTime: 0.5
-  speedMultiplier: 0
-  baseCooldown: 2
-  TargetingType: 1
-  nextCombo: {fileID: 0}
-  comboWindow: 0
-  animationName: MagicAttack
-  icon: {fileID: 21300000, guid: f43a73714138980478c0758a5e9a3cf5, type: 3}
   config:
     penetrateObjects: 1
     explosionRadius: 0

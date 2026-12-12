@@ -13,7 +13,9 @@ public class Health : MonoBehaviour
     public int MaxHealth { get => maxHealth; set
         {
             maxHealth = value;
+            int healthChange = maxHealth-currentHealth;
             currentHealth = maxHealth;
+            OnHealthChange?.Invoke(new HealthChangeInfo(this,healthChange));      
         }
     }
     public int CurrentHealth => currentHealth;

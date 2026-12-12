@@ -28,5 +28,5 @@ MonoBehaviour:
   blackHoleDuration: 5
   effectRadius: 4
   damageInterval: 0.5
-  pullForce: 100
+  pullForce: 150
   blackHolePrefab: {fileID: 7743319306405626385, guid: cffb687a6c99c6444816759e1bf5e47a, type: 3}

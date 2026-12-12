@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -39,6 +40,11 @@ public class PlayerUIController : MonoBehaviour
     private Health playerHealth;
     [SerializeField] private Image healthFill;
     [SerializeField] private TMP_Text healthText;
+    [SerializeField] private Image delayedHealthFill;
+    [SerializeField] private float catchUpSpeed = 0.5f;
+
+    private Coroutine healthBarCoroutine;
+
 
     private void Start()
     {
@@ -101,10 +107,38 @@ public class PlayerUIController : MonoBehaviour
 
     private void UpdateHealthUI()
     {
-        healthFill.fillAmount = (float)playerHealth.CurrentHealth / playerHealth.MaxHealth;
-        healthText.text = playerHealth.CurrentHealth.ToString() + "/" + playerHealth.MaxHealth.ToString();
-    }
+        float targetFill = (float)playerHealth.CurrentHealth
+                           / playerHealth.MaxHealth;
 
+        healthFill.fillAmount = targetFill;
+
+        healthText.text = $"{playerHealth.CurrentHealth}/{playerHealth.MaxHealth}";
+
+        if (healthBarCoroutine != null)
+            StopCoroutine(healthBarCoroutine);
+
+        healthBarCoroutine = StartCoroutine(
+            AnimateDelayedHealth(targetFill)
+        );
+    }
+    private IEnumerator AnimateDelayedHealth(float targetFill)
+    {
+        yield return new WaitForSeconds(0.4f);
+
+        while (delayedHealthFill.fillAmount > targetFill)
+        {
+            delayedHealthFill.fillAmount = Mathf.MoveTowards(
+                delayedHealthFill.fillAmount,
+                targetFill,
+                catchUpSpeed * Time.deltaTime
+            );
+
+            yield return null;
+        }
+
+        delayedHealthFill.fillAmount = targetFill;
+        healthBarCoroutine = null;
+    }
     public void UpdateWoodUI(int amount)
     {
         woodText.text = amount.ToString();
