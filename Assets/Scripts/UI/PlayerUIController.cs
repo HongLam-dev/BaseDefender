@@ -42,7 +42,7 @@ public class PlayerUIController : MonoBehaviour
     [SerializeField] private TMP_Text healthText;
     [SerializeField] private Image delayedHealthFill;
     [SerializeField] private float catchUpSpeed = 0.5f;
-
+    [SerializeField] private FloatingTextManager floatingTextManager;
     private Coroutine healthBarCoroutine;
 
 
@@ -102,6 +102,10 @@ public class PlayerUIController : MonoBehaviour
 
     private void HandleHealthChange(HealthChangeInfo info)
     {
+        floatingTextManager.InitializeHealthText(
+        info.health.transform.position,
+        info.Amount,false
+    );
         UpdateHealthUI();
     }
 

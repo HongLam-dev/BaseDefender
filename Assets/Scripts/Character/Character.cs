@@ -19,6 +19,7 @@ public class Character: MonoBehaviour
     public event Action OnStunned;
     public event Action OnStunRecover;
     public bool IsStunned => stunTime > 0;
+    private bool skillInteruptionImmunity = false;
 
     private void Start()
     {
@@ -77,10 +78,12 @@ public class Character: MonoBehaviour
     protected void HandleSkillFinish()
     {
         movement.SetSpeedMultiplier(1);
+        skillInteruptionImmunity = false;
     }
 
     protected void HandleSkillUsing(object sender, SkillEventArgs args)
     {
+        skillInteruptionImmunity = !args.canInterupt;
         movement.SetSpeedMultiplier(args.MovementSpeedMultiplier);
     }
 
@@ -94,7 +97,7 @@ public class Character: MonoBehaviour
     {
         ApplyForce(damageInfo.knockBackDirection.normalized, damageInfo.Force);
         float stunTime = damageInfo.stunTime * stats.CCMultiplier;
-        if(stunTime > 0.01)
+        if(stunTime >= 0.05&&!skillInteruptionImmunity)
         {
             Stun(stunTime);
         }
@@ -102,6 +105,8 @@ public class Character: MonoBehaviour
 
     public void ApplyForce(Vector3 direction,float force)
     {
+        if (skillInteruptionImmunity)
+            return;
         movement.AddExternalForce( direction,force*stats.CCMultiplier);
     }
 

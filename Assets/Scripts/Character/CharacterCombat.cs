@@ -31,15 +31,16 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
         public string AnimationName { get; }
         public Vector3 CastDirection { get; }
         public float MovementSpeedMultiplier { get; }
-
+        public bool canInterupt { get; }
         public SkillEventArgs(
             string animationName,
             Vector3 direction,
-            float movementSpeedMultiplier)
+            float movementSpeedMultiplier,bool canInterupt)
         {
             AnimationName = animationName;
             CastDirection = direction;
             MovementSpeedMultiplier = movementSpeedMultiplier;
+            this.canInterupt = canInterupt;
         }
     }
 
@@ -97,7 +98,7 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
             activeSkill.OnSkillFinish += FinishCurrentSkill;
 
             Vector3 direction = targetCastPosition - transform.position;
-            OnBeginUsingSkill?.Invoke(this,new SkillEventArgs( skill.CurrentSkillData.Animation, direction.normalized,skill.CurrentSkillData.SpeedMultiplier));
+            OnBeginUsingSkill?.Invoke(this,new SkillEventArgs(skill.CurrentSkillData.Animation, direction.normalized,skill.CurrentSkillData.SpeedMultiplier,skill.CurrentSkillData.CanInterupt));
             return true;
         }
         return false;
