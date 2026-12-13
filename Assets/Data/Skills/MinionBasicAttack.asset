@@ -10,20 +10,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6fa5715d2b36cfc4fbb57564f28047cf, type: 3}
-  m_Name: NPCBasicMeleeAttack
+  m_Name: MinionBasicAttack
   m_EditorClassIdentifier: Assembly-CSharp::BasicMeleeAttack
   stages:
   - 0.45
   speedMultiplier: 0
-  baseCooldown: 1
+  baseCooldown: 3
+  canInterupt: 1
   TargetingType: 1
   NextCombos: []
   ComboWindow: 2
   animationName: MeleeAttack
   icon: {fileID: 21300000, guid: 8800802127da6354c9066e9ddc69f887, type: 3}
   baseDamage: 10
-  force: 20
-  stunTime: 0.2
+  force: 50
+  stunTime: 0
   damageRange: 1.5
   damageAngle: 120
   vfx: {fileID: 0}

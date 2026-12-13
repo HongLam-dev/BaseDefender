@@ -23,7 +23,7 @@ public class FloatingTextManager : MonoBehaviour
 
     private void HandleResourceAdded(ItemStack stack)
     {
-        InitializeText(player.transform.position, stack.amount, stack.item.icon);
+        GetText().Initialize(player.transform.position + floatingTextStartPositionOffset, stack.amount.ToString(),Color.green, stack.item.icon);
     }
 
     FloatingText GetText()
@@ -41,8 +41,29 @@ public class FloatingTextManager : MonoBehaviour
         return pool[currentIndex++];
     }
 
-    public void InitializeText(Vector3 position, int value, Sprite icon=null)
+    public void InitializeHealthText(Vector3 position, int value,bool isEnemy)
     {
-        GetText().Initialize(position + floatingTextStartPositionOffset, value, icon);
+        Color color;
+        string text;
+        if (value > 0)
+        {
+            color = Color.green;
+            text = "+" + value.ToString();
+        }
+        else
+        {
+            if(isEnemy)
+            {
+                color = Color.gray;
+                text = value.ToString();
+            }
+            else
+            {
+                color = Color.red;
+                text = value.ToString();
+            }
+        }
+        GetText().Initialize(position + floatingTextStartPositionOffset,text,color);
     }
+
 }

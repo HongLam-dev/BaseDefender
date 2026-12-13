@@ -13,7 +13,7 @@ public class FloatingText : MonoBehaviour
     [SerializeField] Color hasIconColor;
     float currentLifeTime = 1.0f;
 
-    public void Initialize(Vector3 position, int amount, Sprite icon=null)
+    public void Initialize(Vector3 position, string text,Color color, Sprite icon=null)
     {
         transform.position = position;
 
@@ -29,16 +29,8 @@ public class FloatingText : MonoBehaviour
         }
 
         currentLifeTime = lifeTime;
-        if(amount>0)
-        {
-            text.color =Color.green ;
-            text.text ="+"+ amount.ToString();
-        }
-        else
-        {
-            text.color = Color.red;
-            text.text = amount.ToString();
-        }
+        this.text.text = text;
+        this.text.color = color;
         gameObject.SetActive(true);
     }
 

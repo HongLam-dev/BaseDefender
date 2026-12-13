@@ -615,18 +615,18 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 104283864}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1118875956}
   - {fileID: 804193514}
-  m_Father: {fileID: 1569673529}
+  m_Father: {fileID: 786749436}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -483.50986, y: 193.65193}
+  m_AnchoredPosition: {x: -79.728424, y: 28.386581}
   m_SizeDelta: {x: 60.8577, y: 55.1692}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &104283866
@@ -636,7 +636,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 104283864}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -2755,7 +2755,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 51, y: 257}
+  m_AnchoredPosition: {x: 0, y: 257}
   m_SizeDelta: {x: 380, y: 33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &747198106
@@ -2771,8 +2771,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISlideController
   target: {fileID: 747198105}
-  hiddenPosition: {x: 51, y: 257}
-  shownPosition: {x: 51, y: 217}
+  hiddenPosition: {x: 0, y: 257}
+  shownPosition: {x: 0, y: 217}
   duration: 0.3
 --- !u!114 &747198107
 MonoBehaviour:
@@ -2849,7 +2849,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -293.87, y: 189.5}
+  m_AnchoredPosition: {x: 56.301575, y: 14.386612}
   m_SizeDelta: {x: 207.79, y: 18.9637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &748140182
@@ -3239,11 +3239,12 @@ RectTransform:
   m_Children:
   - {fileID: 1937968741}
   - {fileID: 748140181}
+  - {fileID: 104283865}
   m_Father: {fileID: 1569673529}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -57, y: -6}
+  m_AnchoredPosition: {x: -479.7, y: 162.8}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &803077357
@@ -3412,7 +3413,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.866512, y: -11.439888}
+  m_AnchoredPosition: {x: 86, y: 28}
   m_SizeDelta: {x: 47.5726, y: 18.9727}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &804193515
@@ -3444,8 +3445,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278255615
-  m_fontColor: {r: 1, g: 1, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3462,13 +3463,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 17.58
+  m_fontSizeBase: 17.58
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -4888,7 +4889,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.6, y: 13.1}
+  m_AnchoredPosition: {x: 49.4, y: 29.9}
   m_SizeDelta: {x: 24.4691, y: 12.8928}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1118875957
@@ -4911,7 +4912,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'LV
+  m_text: 'LV:
 
 '
   m_isRightToLeft: 0
@@ -4922,8 +4923,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4288020479
-  m_fontColor: {r: 1, g: 1, b: 0.58431375, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4940,13 +4941,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 17.58
+  m_fontSizeBase: 17.58
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -4979,7 +4980,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -0.6896429, w: 0}
+  m_margin: {x: 0, y: 0, z: -18.26736, w: -4.2688475}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -5907,7 +5908,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 51, y: -250}
+  m_AnchoredPosition: {x: 0, y: -250}
   m_SizeDelta: {x: 392.621, y: 66.9796}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1296743192
@@ -5923,8 +5924,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UISlideController
   target: {fileID: 1296743191}
-  hiddenPosition: {x: 51, y: -250}
-  shownPosition: {x: 51, y: -200}
+  hiddenPosition: {x: 0, y: -250}
+  shownPosition: {x: 0, y: -200}
   duration: 0.3
 --- !u!222 &1296743194
 CanvasRenderer:
@@ -7466,7 +7467,6 @@ RectTransform:
   - {fileID: 908219916}
   - {fileID: 747198105}
   - {fileID: 786749436}
-  - {fileID: 104283865}
   - {fileID: 1550019038}
   m_Father: {fileID: 543840641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9465,7 +9465,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -293.8716, y: 211.21341}
+  m_AnchoredPosition: {x: 56.3, y: 36.1}
   m_SizeDelta: {x: 207.7928, y: 18.9637}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1937968742
@@ -10100,21 +10100,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1854404597502203402, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
-      propertyPath: 'skills.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: c9f96498022e2a041a1037d920c3c4c7, type: 2}
     - target: {fileID: 3146564113389279588, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
       propertyPath: m_Name
       value: Skeleton_minion
-      objectReference: {fileID: 0}
-    - target: {fileID: 6138991474130714741, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
-      propertyPath: MaxHealth
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 6138991474130714741, guid: 4ad9dc033f6150c45b890fb428f8d408, type: 3}
-      propertyPath: KnockBackForce
-      value: 30
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10379,7 +10367,7 @@ PrefabInstance:
     - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: 'skills.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 8d70e9ea294f8f04097ed3a602339d85, type: 2}
+      objectReference: {fileID: 11400000, guid: ae75312fb8dce9345ac8b203476fdd9b, type: 2}
     - target: {fileID: 7874920329767137306, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_Name
       value: Barbarian
@@ -10387,6 +10375,10 @@ PrefabInstance:
     - target: {fileID: 8654808645369587646, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: MaxHealth
       value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 8654808645369587646, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
+      propertyPath: CCMultiplier
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

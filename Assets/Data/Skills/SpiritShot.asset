@@ -16,6 +16,7 @@ MonoBehaviour:
   - 0.5
   speedMultiplier: 0
   baseCooldown: 3
+  canInterupt: 1
   TargetingType: 1
   NextCombos: []
   ComboWindow: 2

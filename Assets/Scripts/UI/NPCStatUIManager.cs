@@ -90,9 +90,9 @@ public class NPCStatUIManager : MonoBehaviour
         if (info.health == null)
             return;
 
-        floatingTextManager.InitializeText(
+        floatingTextManager.InitializeHealthText(
             info.health.transform.position,
-            info.Amount
+            info.Amount,true
         );
 
         ShowStatBar(info.health);

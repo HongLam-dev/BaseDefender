@@ -15,9 +15,10 @@ MonoBehaviour:
   stages: []
   speedMultiplier: 0
   baseCooldown: 1
+  canInterupt: 1
   TargetingType: 1
-  nextCombo: {fileID: 0}
-  comboWindow: 0
+  NextCombos: []
+  ComboWindow: 2
   animationName: MeleeAttack
   icon: {fileID: 0}
   targetingRange: 10
