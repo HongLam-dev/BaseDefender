@@ -17,6 +17,7 @@ MonoBehaviour:
   - 0.7
   speedMultiplier: 0
   baseCooldown: 1
+  canInterupt: 0
   TargetingType: 1
   NextCombos: []
   ComboWindow: 1
@@ -25,7 +26,7 @@ MonoBehaviour:
   baseDamage: 100
   force: 0
   stunTime: 1
-  maxJumpDistance: 5
+  maxJumpDistance: 6
   jumpDuration: 0.7
   damageRadius: 3
   smashVFX: {fileID: 4227676344319223450, guid: 17c76b66a0e429848bd8575855229567, type: 3}

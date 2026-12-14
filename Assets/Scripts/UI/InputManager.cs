@@ -11,9 +11,8 @@ public class InputManager : MonoBehaviour
     public Joystick[] skillJoysticks;
 
     [SerializeField] Joystick movementJoystick;
-    [SerializeField] 
-    public Transform player;
-
+    [SerializeField] public Transform player;
+    [SerializeField] private Transform cameraPivot;
     private Character playerCharacter;
     private PlayerMovement movement;
     private PlayerCombat combat;
@@ -27,7 +26,7 @@ public class InputManager : MonoBehaviour
         combat = player.GetComponent<PlayerCombat>();
         movement = player.GetComponent<PlayerMovement>();
 
-        movementJoystick.OnJoystickDrag += movement.OnMove;
+        movementJoystick.OnJoystickDrag +=input=> movement.OnMove(GetMovementDirection(input));
         movementJoystick.OnJoystickReleased += HandleMovementJoystickRelease;
         movementJoystick.OnDisabled += lastDirection=>HandleMovementJoystickRelease(Vector2.zero,lastDirection);
 
@@ -122,5 +121,19 @@ public class InputManager : MonoBehaviour
     private void HandleSkillJoystickDrag(Vector2 direction)
     {
         cancelButton.gameObject.SetActive(true);
+    }
+    private Vector2 GetMovementDirection(Vector2 input)
+    {
+        Vector3 forward = cameraPivot.forward;
+        Vector3 right = cameraPivot.right;
+
+        // Ignore camera pitch.
+        forward.y = 0f;
+        right.y = 0f;
+
+        forward.Normalize();
+        right.Normalize();
+        Vector3 direction = forward * input.y + right * input.x;
+        return new Vector2(direction.x,direction.z);
     }
 }
