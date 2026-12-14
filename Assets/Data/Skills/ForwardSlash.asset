@@ -17,6 +17,7 @@ MonoBehaviour:
   - 1
   speedMultiplier: 0
   baseCooldown: 1
+  canInterupt: 0
   TargetingType: 1
   NextCombos: []
   ComboWindow: 1
@@ -28,7 +29,7 @@ MonoBehaviour:
   damageRange: 2
   damageAngle: 180
   vfx: {fileID: 780232824070620141, guid: 8f767d0b23c8e3b4cb2ead5380b1074d, type: 3}
-  maxDashDistance: 5
+  maxDashDistance: 6
   maxDashDuration: 0.5
   characterLayer:
     serializedVersion: 2
