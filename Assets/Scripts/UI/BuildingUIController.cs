@@ -1,7 +1,4 @@
-﻿using System;
-using TMPro;
-using Unity.Android.Gradle.Manifest;
-using Unity.VisualScripting;
+﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 class BuildingUIController:MonoBehaviour
@@ -19,7 +16,7 @@ class BuildingUIController:MonoBehaviour
     [SerializeField] BuildingButton buildingButtonPrefab;
     [SerializeField] Sprite normalButtonBackground;
     [SerializeField] Sprite selectedButtonBackground;
-
+    [SerializeField] BuildingDatabase buildingDatabase;
     private BuildingButton currentSelectedButton;
     private void Start()
     {
@@ -51,6 +48,18 @@ class BuildingUIController:MonoBehaviour
                 categoryTitle.text = "Special";
                 break;
         }
+
+        foreach(BuildingData buildingData in buildingDatabase.GetBuildingsByCategory(buildingCategory))
+        {
+            GameObject buildingButtonObj=Instantiate(buildingButtonPrefab.gameObject,contentContainer);
+
+            BuildingButton buildingButton = buildingButtonObj.GetComponent<BuildingButton>();
+            buildingButton.SetBuilding(buildingData);
+            buildingButton.SetBackground(normalButtonBackground);
+
+            Button button = buildingButtonObj.GetComponent<Button>();
+            button.onClick.AddListener(()=>HandleBuildingButtonClicked(buildingButton, buildingData));
+        }
     }
 
 
@@ -58,11 +67,13 @@ class BuildingUIController:MonoBehaviour
     {
         buidingDescriptionTab.gameObject.SetActive(true);
 
-        currentSelectedButton.SetBackground(normalButtonBackground);
+        if(currentSelectedButton)
+            currentSelectedButton.SetBackground(normalButtonBackground);
         clickedButton.SetBackground(selectedButtonBackground);
 
         selecteddBuildingDescription.text = buildingData.Description;
-        selectedBuildingName.text = buildingData.name;
+        selectedBuildingName.text = buildingData.buildingName;
+        currentSelectedButton = clickedButton;
     }
 
     private void ClearContent()

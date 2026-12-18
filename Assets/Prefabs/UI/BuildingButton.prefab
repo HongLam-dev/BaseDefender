@@ -91,9 +91,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1ff812f6ad7ae140bfd02d5bd6faba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingButton
-  icon: {fileID: 92546392378295667}
+  icon: {fileID: 8696694303839496272}
   nameTxt: {fileID: 3436290567178048777}
-  background: {fileID: 8696694303839496272}
+  background: {fileID: 92546392378295667}
 --- !u!114 &7138244540414864090
 MonoBehaviour:
   m_ObjectHideFlags: 0

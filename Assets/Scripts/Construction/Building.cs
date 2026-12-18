@@ -3,7 +3,7 @@ using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public abstract class Construction : MonoBehaviour
+public abstract class Building : MonoBehaviour
 {
     [SerializeField] private float destroyEffectTime=1;
     [SerializeField] private ParticleSystem destroyEffect;
