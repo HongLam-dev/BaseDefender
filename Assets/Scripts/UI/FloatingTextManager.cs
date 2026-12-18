@@ -11,7 +11,7 @@ public class FloatingTextManager : MonoBehaviour
     [SerializeField] Transform player;
     [SerializeField] PlayerResourceManager resourceManager;
 
-    [SerializeField] Vector3 floatingTextStartPositionOffset = new Vector3(0,0,1);
+    [SerializeField] Vector3 floatingTextStartPositionOffset = new Vector3(0,1,0);
 
     int currentIndex=0;
     List<FloatingText> pool = new();

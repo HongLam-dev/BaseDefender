@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class FloatingText : MonoBehaviour
 {
-    [SerializeField] Vector3 moveSpeed= new Vector3(0,0,1 );
+    [SerializeField] Vector3 moveSpeed= new Vector3(0,1,0 );
     [SerializeField] float lifeTime = 1.0f;
 
     [SerializeField] Image icon;
@@ -32,6 +32,7 @@ public class FloatingText : MonoBehaviour
         this.text.text = text;
         this.text.color = color;
         gameObject.SetActive(true);
+        transform.forward =Camera.main.transform.forward;
     }
 
     // Update is called once per frame

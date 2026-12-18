@@ -65,4 +65,12 @@ public class WatchTower : Construction
     {
         animator.SetTrigger("Attack");
     }
+
+    private void OnDestroy()
+    {
+        if(target)
+        {
+            target.OnDeath -= LoseTarget;
+        }
+    }
 }

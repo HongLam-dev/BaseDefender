@@ -24,7 +24,7 @@ MonoBehaviour:
   animationName: ForwardSlash
   icon: {fileID: 21300000, guid: 32fa07980c75ebc4f9ce7ffaf1ff890a, type: 3}
   baseDamage: 80
-  force: 120
+  force: 200
   stunTime: 1.5
   damageRange: 2
   damageAngle: 180
