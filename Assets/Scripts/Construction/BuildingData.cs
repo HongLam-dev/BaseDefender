@@ -5,7 +5,7 @@ public class BuildingData : ScriptableObject
     public GameObject prefab;
     public string buildingName;
     public Sprite icon;
-    public BuildingCategory category;
+    public BuildingCategory Category;
     public int workLoad;
     public ItemStack[] requiredResources;
 

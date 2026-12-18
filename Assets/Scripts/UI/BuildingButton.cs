@@ -10,7 +10,7 @@ class BuildingButton:MonoBehaviour
     [SerializeField] Image background;
     public void SetBuilding(BuildingData data)
     {
-        nameTxt.text = data.name;
+        nameTxt.text = data.buildingName;
         icon.sprite = data.icon;
     }
 
