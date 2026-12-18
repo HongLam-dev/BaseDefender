@@ -15,7 +15,7 @@ public class NPCStatUIManager : MonoBehaviour
     [SerializeField] private float displayDuration = 3f;
 
     [SerializeField] private Vector3 statBarAnchorOffset = new Vector3(0, 200,0 );
-
+    List<Health> expiredHealthBars = new();
     private class StatBarEntry
     {
         public NPCStatBar Bar;
@@ -37,7 +37,7 @@ public class NPCStatUIManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        List<Health> expired = null;
+        expiredHealthBars.Clear();
 
         foreach (var pair in activeBars)
         {
@@ -46,8 +46,7 @@ public class NPCStatUIManager : MonoBehaviour
 
             if (health == null || entry.Anchor == null)
             {
-                expired ??= new List<Health>();
-                expired.Add(health);
+                expiredHealthBars.Add(health);
                 continue;
             }
 
@@ -55,8 +54,7 @@ public class NPCStatUIManager : MonoBehaviour
 
             if (entry.RemainingTime <= 0f)
             {
-                expired ??= new List<Health>();
-                expired.Add(health);
+                expiredHealthBars.Add(health);
                 continue;
             }
 
@@ -68,10 +66,10 @@ public class NPCStatUIManager : MonoBehaviour
             );
         }
 
-        if (expired == null)
+        if (expiredHealthBars.Count==0)
             return;
 
-        foreach (Health health in expired)
+        foreach (Health health in expiredHealthBars)
         {
             if (health != null)
                 HideStatBar(health);
@@ -155,15 +153,7 @@ public class NPCStatUIManager : MonoBehaviour
 
     private void RemoveInvalidEntries()
     {
-        List<Health> invalid = new();
-
-        foreach (var pair in activeBars)
-        {
-            if (pair.Key == null || pair.Value.Anchor == null)
-                invalid.Add(pair.Key);
-        }
-
-        foreach (Health health in invalid)
+        foreach (Health health in expiredHealthBars)
         {
             if (health != null)
                 HideStatBar(health);
@@ -176,15 +166,10 @@ public class NPCStatUIManager : MonoBehaviour
 
     private void RemoveDestroyedTarget(Health destroyedHealth)
     {
-        foreach (var pair in activeBars)
-        {
-            if (pair.Key == destroyedHealth)
-            {
-                pair.Value.Bar.gameObject.SetActive(false);
-                pool.Push(pair.Value.Bar);
-                activeBars.Remove(pair.Key);
-                return;
-            }
-        }
+        if (!activeBars.Remove(destroyedHealth, out StatBarEntry entry))
+            return;
+
+        entry.Bar.gameObject.SetActive(false);
+        pool.Push(entry.Bar);
     }
 }

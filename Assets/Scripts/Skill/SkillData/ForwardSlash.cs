@@ -51,7 +51,7 @@ class ForwardSlash:BasicMeleeAttack
                 if (health == null)
                     continue;
 
-                if (health.TeamID == castData.caster.TeamID)
+                if (health.TeamID == castData.caster.TeamID||health.IsDead)
                     continue;
 
                 nearestDistance = Mathf.Min(nearestDistance, hit.distance);

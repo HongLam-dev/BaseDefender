@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ConstructionSite : MonoBehaviour,IWork
 {
-    [SerializeField] ConstructionData data;
+    [SerializeField] BuildingData data;
     [SerializeField] int remainingWorkLoad = 100;
     [SerializeField] int baseProgressPerSecond=5;
     [SerializeField] Transform constructionSiteModel;
@@ -18,7 +18,7 @@ public class ConstructionSite : MonoBehaviour,IWork
 
     private void Start()
     {
-        remainingWorkLoad = data.workLoadToBuild;
+        remainingWorkLoad = data.workLoad;
     }
     public void Work(float deltaTime, IWorker worker)
     {
@@ -37,7 +37,7 @@ public class ConstructionSite : MonoBehaviour,IWork
     }
     public WorkInfo GetWorkInfo()
     {
-        return new WorkInfo(data.workLoadToBuild,remainingWorkLoad, WorkType.Building, transform.position, data.icon);
+        return new WorkInfo(data.workLoad,remainingWorkLoad, WorkType.Building, transform.position, data.icon);
     }
     IEnumerator FinishCoroutine()
     {
