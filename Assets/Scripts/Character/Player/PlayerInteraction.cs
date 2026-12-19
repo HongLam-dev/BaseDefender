@@ -5,7 +5,7 @@ using static CharacterCombat;
 
 public class PlayerInteraction: MonoBehaviour,IWorker
 {
-    [SerializeField] PlayerResourceManager resourceManager;
+    [SerializeField] Inventory inventory;
 
     float baseLumberingPower=1;
     float baseMiningPower = 1;
@@ -19,6 +19,11 @@ public class PlayerInteraction: MonoBehaviour,IWorker
     public event Action<int> OnNearByWorkProgress;
 
     bool isWorking = false;
+
+    private void Start()
+    {
+        inventory = GetComponent<Inventory>();
+    }
 
     public float GetWorkPower(WorkType workType)
     {
@@ -45,7 +50,10 @@ public class PlayerInteraction: MonoBehaviour,IWorker
 
     public void GetResource(Reward reward)
     {
-        resourceManager.AddResource(reward);
+        foreach (ItemStack itemStack in reward.reward)
+        {
+            inventory.AddItem(itemStack);
+        }
     }
 
     void OnTriggerStay(Collider collider)
