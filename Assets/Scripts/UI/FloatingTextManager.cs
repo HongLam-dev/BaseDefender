@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class FloatingTextManager : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class FloatingTextManager : MonoBehaviour
     [SerializeField] GameObject floatingTextPrefab;
 
     [SerializeField] Transform player;
-    [SerializeField] PlayerResourceManager resourceManager;
+    [SerializeField] Inventory playerInventory;
 
     [SerializeField] Vector3 floatingTextStartPositionOffset = new Vector3(0,1,0);
 
@@ -18,7 +19,8 @@ public class FloatingTextManager : MonoBehaviour
 
     private void Start()
     {
-        resourceManager.OnResourceAdded += HandleResourceAdded;
+        playerInventory = player.GetComponent<Inventory>();
+        playerInventory.OnResourceAdded += HandleResourceAdded;
     }
 
     private void HandleResourceAdded(ItemStack stack)

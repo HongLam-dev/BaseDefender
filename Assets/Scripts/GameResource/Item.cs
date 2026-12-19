@@ -1,5 +1,14 @@
 ﻿using UnityEngine;
 
+public enum Rarity
+{
+    Common,
+    Uncommon,
+    Rare,
+    Epic,
+    Legendary
+}
+
 [CreateAssetMenu(
     fileName = "New Item",
     menuName = "Game/Items/Item Data",
@@ -12,4 +21,6 @@ public class ItemData : ScriptableObject
     public Sprite icon;
     public string description;
     public int weight=1;
+
+    public Rarity rarity;
 }

@@ -34,7 +34,7 @@ public class PlayerUIController : MonoBehaviour
 
     [SerializeField] private PingPongAroundCenter targetIndicator;
 
-    [SerializeField] private PlayerResourceManager resourceManager;
+    [SerializeField] private Inventory playerInventory;
 
     [Header("Stats")]
     private Health playerHealth;
@@ -51,11 +51,12 @@ public class PlayerUIController : MonoBehaviour
 
         playerHealth = player.GetComponent<Health>();
         interaction = player.GetComponent<PlayerInteraction>();
+        playerInventory = player.GetComponent<Inventory>();
 
         playerHealth.OnHealthChange += HandleHealthChange;
         interaction.OnTargetWorkChange += HandleTargetWorkChange;
         interaction.OnNearByWorkProgress+= UpdateWorkloadUI;
-        resourceManager.OnResourceAdded+=HandleResourceAdded;
+        playerInventory.OnResourceAdded+=HandleResourceAdded;
 
         ClearResourceUI();
         UpdateHealthUI();
@@ -75,6 +76,7 @@ public class PlayerUIController : MonoBehaviour
                 skills[skillIndex].OnCurrentSkillChanged += newSkillData => HandleSkillChange(newSkillData, skillSlots[skillIndex]);
             }
         }
+
     }
 
     void Update()
@@ -219,16 +221,16 @@ public class PlayerUIController : MonoBehaviour
         switch(resource.item.id)
         {
             case "resource_wood":
-                UpdateWoodUI(resourceManager.GetResourceAmount(resource.item.id));
+                UpdateWoodUI(playerInventory.GetItemAmount(resource.item.id));
                 break;
             case "resource_stone":
-                UpdateStoneUI(resourceManager.GetResourceAmount(resource.item.id));
+                UpdateStoneUI(playerInventory.GetItemAmount(resource.item.id));
                 break;
             case "resource_crystal":
-                UpdateCrystalUI(resourceManager.GetResourceAmount(resource.item.id));
+                UpdateCrystalUI(playerInventory.GetItemAmount(resource.item.id));
                 break;
             case "resource_soul":
-                UpdateSoulUI(resourceManager.GetResourceAmount(resource.item.id));
+                UpdateSoulUI(playerInventory.GetItemAmount(resource.item.id));
                 break;
         }
     }
