@@ -6,14 +6,19 @@ using UnityEngine.UI;
 class TabController:MonoBehaviour
 {
     [SerializeField] private Button[] tabButtons;
-    [SerializeField] private Image[] tabBackgrounds;
 
+    [Header("Optional Tabs")]
+    [SerializeField] bool useTabs=false;
+    [SerializeField] private Transform[] correspondTabs;
+
+    [Header("Button Background")]
+    [SerializeField] private Image[] tabBackgrounds;
     [SerializeField] private Sprite normalBackground;
     [SerializeField] private Sprite selectedBackground;
 
     public int tabNumber => tabButtons.Count();
     public event Action<int> OnTabOpenned;
-    private int oppenedTabIndex;
+    private int oppenedTabIndex=0;
     private void Start()
     {
         for (int i = 0; i < tabButtons.Length; i++)
@@ -22,14 +27,27 @@ class TabController:MonoBehaviour
             tabButtons[i].onClick.AddListener(() => SelectTab(index));
         }
 
-        SelectTab(0);
     }
 
     public void SelectTab(int index)
     {
-        tabBackgrounds[oppenedTabIndex].sprite = normalBackground;
+        CloseCurrentTab();
+        if(useTabs)
+        {
+            correspondTabs[index].gameObject.SetActive(true);
+        }
+
         tabBackgrounds[index].sprite = selectedBackground;
         oppenedTabIndex = index;
         OnTabOpenned?.Invoke(index);
+    }
+
+    public void CloseCurrentTab()
+    {
+        tabBackgrounds[oppenedTabIndex].sprite = normalBackground;
+        if (useTabs)
+        {
+            correspondTabs[oppenedTabIndex].gameObject.SetActive(false);
+        }
     }
 }

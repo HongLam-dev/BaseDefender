@@ -17,4 +17,8 @@ MonoBehaviour:
   icon: {fileID: -192755018, guid: 257e87b6a8dc54f45affff0b6bbf1f79, type: 3}
   description: A sturdy natural material used to build stronger structures, fortifications,
     and advanced facilities.
-  weight: 1
+  weight: 5
+  basePrice: 0
+  rarity: 0
+  canBeEquipped: 0
+  stats: []

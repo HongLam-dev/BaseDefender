@@ -2582,6 +2582,7 @@ GameObject:
   - component: {fileID: 6571258313149324181}
   - component: {fileID: 6236278364779082394}
   - component: {fileID: 8654808645369587646}
+  - component: {fileID: 3925279128331925692}
   m_Layer: 8
   m_Name: Barbarian
   m_TagString: Player
@@ -2635,7 +2636,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7874920329767137306}
   serializedVersion: 5
-  m_Mass: 60
+  m_Mass: 1
   m_LinearDamping: 5
   m_AngularDamping: 5
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -2683,7 +2684,7 @@ MonoBehaviour:
   animator: {fileID: 0}
   rotationSpeed: 5
   flashColor: {r: 1, g: 0, b: 0, a: 1}
-  flashDuration: 0.15
+  flashDuration: 0.3
 --- !u!114 &5147715102603231085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2733,7 +2734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f02082e57f4c3740b2c485c82b57633, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
-  resourceManager: {fileID: 0}
+  inventory: {fileID: 0}
 --- !u!114 &6571258313149324181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2748,8 +2749,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
   skills:
   - {fileID: 11400000, guid: 8d70e9ea294f8f04097ed3a602339d85, type: 2}
-  - {fileID: 11400000, guid: 6c059104a91b39740919306ad58d99b5, type: 2}
-  - {fileID: 11400000, guid: 1fbb8e40c39aef84d8b15fc94f2d4ece, type: 2}
+  - {fileID: 11400000, guid: 9c34c3dbcea8c3f4aa4a984d1d2449df, type: 2}
+  - {fileID: 11400000, guid: ae75312fb8dce9345ac8b203476fdd9b, type: 2}
   projectileOrigin: {fileID: 0}
   findTargetCircleRange: 2
 --- !u!114 &6236278364779082394
@@ -2781,13 +2782,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterStats
   TeamID: 0
-  MaxHealth: 1000
+  MaxHealth: 500
   Atk: 10
   Defense: 10
   moveSpeed: 5
-  knockBackMultiplier: 1
-  stunMultiplier: 1
+  CCMultiplier: 1
   KnockBackForce: 0
+--- !u!114 &3925279128331925692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7874920329767137306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32c94798b1f4a34eafe3e186540b047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inventory
+  maxCapacity: 100
+  items: []
 --- !u!1 &8246422422395540457
 GameObject:
   m_ObjectHideFlags: 0

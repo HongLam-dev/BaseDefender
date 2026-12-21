@@ -17,4 +17,8 @@ MonoBehaviour:
   icon: {fileID: 621241887, guid: 257e87b6a8dc54f45affff0b6bbf1f79, type: 3}
   description: A basic yet essential material gathered from trees. Used to construct
     buildings, defensive structures, and other essential facilities.
-  weight: 1
+  weight: 3
+  basePrice: 0
+  rarity: 0
+  canBeEquipped: 0
+  stats: []
