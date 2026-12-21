@@ -17,4 +17,8 @@ MonoBehaviour:
   icon: {fileID: -5899108, guid: 257e87b6a8dc54f45affff0b6bbf1f79, type: 3}
   description: The lingering essence of defeated creatures. A source of life force
     that can be used to summon and strengthen loyal warriors.
-  weight: 1
+  weight: 0
+  basePrice: 0
+  rarity: 0
+  canBeEquipped: 0
+  stats: []

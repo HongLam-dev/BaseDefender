@@ -8,10 +8,12 @@ public class Inventory : MonoBehaviour
 {
     [SerializeField] int maxCapacity=100;
     [SerializeField] private List<ItemStack> items = new();
+    public IReadOnlyList<ItemStack> AllItems => items;
+    private int usedCapacity=0;
 
-    private int currentCapacity=0;
+    public int MaxCapacity => maxCapacity;
+    public int UsedCapacity => usedCapacity;
 
-    public int RemainingCapacity => maxCapacity - currentCapacity;
     public event Action<ItemStack> OnResourceAdded;
     public void AddItem(ItemStack stack)
     {
@@ -23,13 +25,18 @@ public class Inventory : MonoBehaviour
             {
                 items[i].AddItem(stack.amount);
 
-                currentCapacity += stack.item.weight * stack.amount;
+                usedCapacity += stack.item.weight * stack.amount;
 
                 OnResourceAdded?.Invoke(stack);
+                return;
             }
         }
-        items.Add(stack);
-        currentCapacity += stack.item.weight * stack.amount;
+        ItemStack newStack = new ItemStack();
+        newStack.item = stack.item;
+        newStack.amount = stack.amount;
+
+        items.Add(newStack);
+        usedCapacity += stack.item.weight * stack.amount;
         OnResourceAdded?.Invoke(stack);
     }
 
@@ -47,7 +54,7 @@ public class Inventory : MonoBehaviour
                     {
                         items.Remove(stack);
                     }
-                    currentCapacity -= stack.item.weight * stack.amount;
+                    usedCapacity -= stack.item.weight * stack.amount;
                     return true;
                 }
                 return false;
