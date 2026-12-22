@@ -2918,7 +2918,7 @@ MonoBehaviour:
   itemSlotContainer: {fileID: 818037831}
   itemSlotPrefab: {fileID: 4692498835185336647, guid: 874f2a32b0a92164a9421cef44e9fe56, type: 3}
   maxItemSlot: 16
-  commonColor: {r: 0.6901961, g: 0.6901961, b: 0.6901961, a: 1}
+  commonColor: {r: 0.6901961, g: 0.6901961, b: 0.6901961, a: 0.69411767}
   uncommonColor: {r: 0.29803923, g: 0.6862745, b: 0.3137255, a: 1}
   rareColor: {r: 0.12941177, g: 0.5882353, b: 0.9529412, a: 1}
   epicColor: {r: 0.67058825, g: 0.2784314, b: 0.7372549, a: 1}
@@ -7504,7 +7504,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &807860752
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7517,11 +7517,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2092566596}
+  m_Father: {fileID: 1950727422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 78.9, y: 4.722004}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &807860753
@@ -7612,7 +7612,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 9.3381195, y: 0, z: 126.0973, w: 15.337519}
+  m_margin: {x: 9.3381195, y: 4.8428288, z: 126.0973, w: 25.308083}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -10219,7 +10219,7 @@ GameObject:
   - component: {fileID: 1146617933}
   - component: {fileID: 1146617932}
   m_Layer: 0
-  m_Name: ProjectileManager
+  m_Name: ObjectPool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14225,7 +14225,7 @@ MonoBehaviour:
   workButtonIcon: {fileID: 1139222940}
   targetIndicatorOffset: {x: 0, y: 5, z: 0}
   targetIndicator: {fileID: 1380510995}
-  playerInventory: {fileID: 0}
+  playerInventory: {fileID: 5028013892826100976}
   healthFill: {fileID: 1290066719}
   healthText: {fileID: 1839157755}
   delayedHealthFill: {fileID: 46535088}
@@ -16141,7 +16141,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1874555762
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16149,17 +16149,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1874555761}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2092566596}
+  m_Father: {fileID: 1950727422}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -116.3575, y: 10.378}
-  m_SizeDelta: {x: 32.715, y: 29.244}
+  m_AnchoredPosition: {x: -25.3, y: 15.1}
+  m_SizeDelta: {x: 30.7179, y: 29.244}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1874555763
 MonoBehaviour:
@@ -16181,7 +16181,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1155609327, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
+  m_Sprite: {fileID: 1943237292, guid: 257e87b6a8dc54f45affff0b6bbf1f79, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -17451,6 +17451,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 807860752}
+  - {fileID: 1874555762}
   - {fileID: 579968398}
   m_Father: {fileID: 2092566596}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -17976,8 +17978,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 807860752}
-  - {fileID: 1874555762}
   - {fileID: 1950727422}
   m_Father: {fileID: 543840641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -18532,6 +18532,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
+      propertyPath: 'skills.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a2649b24f5ec9a54c91d888d46b82933, type: 2}
+    - target: {fileID: 6571258313149324181, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
+      propertyPath: 'skills.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 8d70e9ea294f8f04097ed3a602339d85, type: 2}
     - target: {fileID: 7874920329767137306, guid: a8236f51f7297304b99c337d4f097dd0, type: 3}
       propertyPath: m_Name
       value: Barbarian

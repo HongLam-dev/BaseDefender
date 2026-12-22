@@ -15,7 +15,8 @@ MonoBehaviour:
   stages:
   - 0.5
   speedMultiplier: 0
-  baseCooldown: 1
+  baseCooldown: 10
+  CooldownOnCast: 0
   canInterupt: 0
   TargetingType: 1
   NextCombos:

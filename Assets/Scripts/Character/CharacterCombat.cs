@@ -98,7 +98,7 @@ public abstract class CharacterCombat: MonoBehaviour,ISkillCaster
             activeSkill.OnSkillFinish += FinishCurrentSkill;
 
             Vector3 direction = targetCastPosition - transform.position;
-            OnBeginUsingSkill?.Invoke(this,new SkillEventArgs(skill.CurrentSkillData.Animation, direction.normalized,skill.CurrentSkillData.SpeedMultiplier,skill.CurrentSkillData.CanInterupt));
+            OnBeginUsingSkill?.Invoke(this,new SkillEventArgs(skill.activeSkillData.Animation, direction.normalized,skill.CurrentSkillData.SpeedMultiplier,skill.CurrentSkillData.CanInterupt));
             return true;
         }
         return false;

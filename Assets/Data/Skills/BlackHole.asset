@@ -15,7 +15,8 @@ MonoBehaviour:
   stages:
   - 0.4
   speedMultiplier: 0
-  baseCooldown: 1
+  baseCooldown: 15
+  CooldownOnCast: 0
   canInterupt: 1
   TargetingType: 1
   NextCombos: []
@@ -25,9 +26,9 @@ MonoBehaviour:
   baseDamage: 10
   force: 0
   stunTime: 0
-  maxCastDistance: 8
+  maxCastDistance: 10
   blackHoleDuration: 5
-  effectRadius: 4
+  effectRadius: 5
   damageInterval: 0.5
   pullForce: 120
   blackHolePrefab: {fileID: 7743319306405626385, guid: cffb687a6c99c6444816759e1bf5e47a, type: 3}

@@ -16,7 +16,7 @@ public class SkillRuntime
     public float CooldownRemaining => cooldownRemaining;
     public float SkillCooldown => originSkillData.BaseCooldown;
 
-
+    public SkillBase activeSkillData;
     public SkillBase CurrentSkillData
     {
         get => currentSkillData;
@@ -38,27 +38,27 @@ public class SkillRuntime
         if (currentSkillData.RequireTarget())
         {
             if (!target
-                || !target.GetComponent<Health>()
                 || !currentSkillData.IsTargetInEffectiveRange(Vector3.Distance(casterPosition,target.position))       
                )
                 return false;
         }
-        return cooldownRemaining<=0;
+       
+        return cooldownRemaining<=0||currentSkillData!=originSkillData;
     }
 
     public void Excute(float deltaTime)
     {
         timer += deltaTime;
-        for(int i=0;i< currentSkillData.Stages.Count();i++)
+        for(int i=0;i< activeSkillData.Stages.Count();i++)
         {
-            if(timer>= currentSkillData.Stages[i]&&currentStage<i)
+            if(timer>= activeSkillData.Stages[i]&&currentStage<i)
             {
                 currentStage = i;
-                currentSkillData.ExcuteStage(currentCastData, currentStage);
+                activeSkillData.ExcuteStage(currentCastData, currentStage);
                 return;
             }
         }
-        if (currentStage >= currentSkillData.Stages.Count()-1)
+        if (currentStage >= activeSkillData.Stages.Count()-1)
         {
             Finish();
         }
@@ -90,13 +90,8 @@ public class SkillRuntime
         timer = 0;
         currentStage = -1; 
         OnSkillFinish?.Invoke();
-        
-        if(originSkillData.NextCombos.Count()>nextComboIndex)
-        {
-            nextComboWindowTimer = originSkillData.ComboWindow;
-            CurrentSkillData = originSkillData.NextCombos[nextComboIndex++];
-        }
-        else
+
+        if (nextComboWindowTimer<=0)
         {
             ResetSkill();
         }
@@ -106,6 +101,14 @@ public class SkillRuntime
     {
         nextComboWindowTimer = 0;
         this.currentCastData = castData;
+        activeSkillData = currentSkillData;
+        if(HasNextCombo())
+        {
+            nextComboWindowTimer = originSkillData.ComboWindow;
+            CurrentSkillData = originSkillData.NextCombos[nextComboIndex++];
+        }
+        if(originSkillData.CooldownOnCast&&activeSkillData==originSkillData)
+            StartCooldown();
     }
 
     private void ResetSkill()
@@ -116,6 +119,12 @@ public class SkillRuntime
             nextComboWindowTimer = 0;
             CurrentSkillData = originSkillData;
         }
+        if (!originSkillData.CooldownOnCast)
+            StartCooldown();
+    }
+
+    private void StartCooldown()
+    {
         cooldownRemaining = originSkillData.BaseCooldown;
     }
 
@@ -124,5 +133,10 @@ public class SkillRuntime
         timer = 0;
         currentStage = -1;
         ResetSkill();
+    }
+
+    public bool HasNextCombo()
+    {
+        return nextComboIndex < originSkillData.NextCombos.Count();
     }
 }

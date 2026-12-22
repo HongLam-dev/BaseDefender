@@ -23,6 +23,8 @@ public abstract class SkillBase : ScriptableObject
 
     [SerializeField] private float speedMultiplier = 0;
     [SerializeField] protected float baseCooldown = 1;
+    public bool CooldownOnCast = false;
+
     [SerializeField] protected bool canInterupt;
 
     public abstract SkillOriginMode OriginMode { get; }

@@ -14,7 +14,7 @@ public class SkillSlot : MonoBehaviour
     public void UpdateCooldownUI(float currentCooldown,float maxCooldown)
     {
         cooldown.fillAmount = currentCooldown / maxCooldown;
-
+        comboWindowIndicator.fillAmount = 0;
         if (currentCooldown <= 0)
         { 
             cooldownTxt.gameObject.SetActive(false);
@@ -26,8 +26,11 @@ public class SkillSlot : MonoBehaviour
 
     public void UpdateComboWindowIndicator(float currentTime, float maxTime)
     {
+        cooldown.fillAmount = 0;
+        cooldownTxt.gameObject.SetActive(false);
         comboWindowIndicator.fillAmount = currentTime / maxTime;
     }
+
     public void SetSkill(Sprite icon)
     {
         this.icon.sprite = icon;
