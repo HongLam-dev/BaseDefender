@@ -83,9 +83,10 @@ public class PlayerUIController : MonoBehaviour
     {
         for (int i = 0; i < skills.Count(); i++)
         {
-            skillSlots[i].UpdateCooldownUI(skills[i].CooldownRemaining, skills[i].SkillCooldown);
-            if(skills[i].originSkillData.ComboWindow>0)
+            if (skills[i].nextComboWindowTimer>0)
                 skillSlots[i].UpdateComboWindowIndicator(skills[i].nextComboWindowTimer, skills[i].originSkillData.ComboWindow);
+            else
+                skillSlots[i].UpdateCooldownUI(skills[i].CooldownRemaining, skills[i].SkillCooldown);
         }
     }
 
