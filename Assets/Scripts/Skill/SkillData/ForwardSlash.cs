@@ -15,7 +15,6 @@ class ForwardSlash:BasicMeleeAttack
     [SerializeField] LayerMask characterLayer=8;
     [SerializeField] float stopRange = 1;
 
-    [SerializeField] PoolableVFX dashTrail;
     public override float EffectiveRange => maxDashDistance;
     private ConeGeometryData slashGeometry;
     override public void ExcuteStage(SkillCastData castData, int state)
@@ -24,7 +23,7 @@ class ForwardSlash:BasicMeleeAttack
             Dash(castData);
         else
         {
-            ForwardAttack(castData,slashGeometry);
+            ForwardAttack(castData,slashGeometry,state);
         }
     }
 
@@ -59,9 +58,9 @@ class ForwardSlash:BasicMeleeAttack
             float dashDistance = Mathf.Max(0f, nearestDistance - stopRange);
             float dashDuration = maxDashDuration * dashDistance / maxDashDistance;
 
-            if(dashTrail)
+            if (stageVFX[0]!=null)
             {
-                GameObject dashTrailObj = ObjectPoolManager.Instance.GetVFX(dashTrail,dashDuration);
+                GameObject dashTrailObj = ObjectPoolManager.Instance.GetVFX(stageVFX[0].prefab, dashDuration);
                 dashTrailObj.transform.SetParent(castData.caster.CasterTransform,false);
             }
             movement.Dash(direction, dashDistance, dashDuration);

@@ -16,6 +16,7 @@ MonoBehaviour:
   - 0.45
   speedMultiplier: 0
   baseCooldown: 3
+  CooldownOnCast: 0
   canInterupt: 1
   TargetingType: 1
   NextCombos: []
@@ -27,4 +28,5 @@ MonoBehaviour:
   stunTime: 0
   damageRange: 1.5
   damageAngle: 120
-  vfx: {fileID: 0}
+  stageVFX:
+  - {fileID: 4048703638521868673, guid: 3cd7e01113df342498cd497b2bf46c71, type: 3}

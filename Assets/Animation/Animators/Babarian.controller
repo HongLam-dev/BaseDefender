@@ -92,6 +92,7 @@ AnimatorState:
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: -62149122491449937}
+  - {fileID: 3306376999490534376}
   m_StateMachineBehaviours: []
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
@@ -675,6 +676,31 @@ AnimatorStateTransition:
   m_InterruptionSource: 0
   m_OrderedInterruption: 1
   m_CanTransitionToSelf: 1
+--- !u!1101 &3306376999490534376
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: MeleeAttack
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: -6799851335719791735}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0.25
+  m_TransitionOffset: 0
+  m_ExitTime: 0.8026316
+  m_HasExitTime: 0
+  m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1101 &4400201592240745886
 AnimatorStateTransition:
   m_ObjectHideFlags: 1
@@ -912,10 +938,10 @@ AnimatorStateMachine:
     m_Position: {x: -80, y: 450, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -499374955964427061}
-    m_Position: {x: 90, y: 710, z: 0}
+    m_Position: {x: 30, y: 730, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -7878661746153699184}
-    m_Position: {x: 250, y: 640, z: 0}
+    m_Position: {x: 250, y: 710, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -6562198003670412351}
     m_Position: {x: -390, y: 680, z: 0}
