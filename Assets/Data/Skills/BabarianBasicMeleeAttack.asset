@@ -29,4 +29,12 @@ MonoBehaviour:
   stunTime: 0.5
   damageRange: 2
   damageAngle: 120
-  vfx: {fileID: 0}
+  stageVFX:
+  - prefab: {fileID: 1837806163309062049, guid: 0137f3234e4c276409b3b92bb49cc8f6, type: 3}
+    offsetPosition: {x: 0, y: 0, z: 0}
+    offsetRotation: {x: 0, y: 0, z: 0}
+    offsetScale: {x: 1, y: 1, z: 1}
+  - prefab: {fileID: 1837806163309062049, guid: 0137f3234e4c276409b3b92bb49cc8f6, type: 3}
+    offsetPosition: {x: 1, y: 0, z: 0}
+    offsetRotation: {x: 0, y: 0, z: 90}
+    offsetScale: {x: 0.5, y: 0.5, z: 0.5}

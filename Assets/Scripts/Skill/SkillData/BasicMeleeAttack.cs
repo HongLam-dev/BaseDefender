@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel.Design.Serialization;
+using System.Linq;
 using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using static Unity.VectorGraphics.VectorUtils;
 using static UnityEngine.UI.Image;
@@ -19,27 +21,28 @@ class BasicMeleeAttack : DamageSkill
     public override float EffectiveRange => damageRange;
 
     [Header("Optional VFX")]
-    [SerializeField] protected PoolableVFX vfx;
-    override public void ExcuteStage(SkillCastData castData, int state)
+    [SerializeField] protected SkillVFXEntry[] stageVFX;
+    override public void ExcuteStage(SkillCastData castData, int stage)
     {
-        ForwardAttack(castData,geometry);
+        ForwardAttack(castData,geometry,stage);
     }
 
-    protected void ForwardAttack(SkillCastData castData,SkillGeometryData geometryData)
+    protected void ForwardAttack(SkillCastData castData,SkillGeometryData geometryData,int stage)
     {
         Transform casterTransform = castData.caster.CasterTransform;
         DealDameInGeometry(castData.caster, casterTransform.position,casterTransform.forward,geometryData);
-        TryCreateSlashVFX(casterTransform);
+        TryCreateSlashVFX(casterTransform,stage);
     }
 
-    protected void TryCreateSlashVFX(Transform casterTransform)
+    protected void TryCreateSlashVFX(Transform casterTransform,int stage)
     {
-        if (vfx)
+        if (stageVFX.Count() > stage && stageVFX[stage]!=null)
         {
-            GameObject vfxObject = ObjectPoolManager.Instance.GetVFX(vfx, 1);
+            GameObject vfxObject = ObjectPoolManager.Instance.GetVFX(stageVFX[stage].prefab, 1,casterTransform);
             PoolableVFX pooledVFX = vfxObject.GetComponent<PoolableVFX>();
-            vfxObject.transform.position = casterTransform.position;
-            vfxObject.transform.eulerAngles = new Vector3(0, casterTransform.eulerAngles.y, 0);
+            vfxObject.transform.localPosition =stageVFX[stage].offsetPosition;
+            vfxObject.transform.eulerAngles = new Vector3(stageVFX[stage].offsetRotation.x, casterTransform.eulerAngles.y+ stageVFX[stage].offsetRotation.y, stageVFX[stage].offsetRotation.z);
+            vfxObject.transform.localScale = stageVFX[stage].offsetScale;
             pooledVFX.Play();
         }
     }
