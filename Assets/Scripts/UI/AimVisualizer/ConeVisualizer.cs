@@ -4,7 +4,7 @@ public class ConeVisualizer : BaseAimShapeVisualizer
 {
     public override void Draw(ISkillCaster caster, Vector2 input, SkillBase skillData, Vector3 position)
     {
-        if (skillData.geometry is not ConeGeometryData coneData)
+        if (skillData.SkillGeometry is not ConeGeometryData coneData)
             return;
         baseSprite.transform.localScale = Vector3.one * coneData.Range;
         baseSprite.fillAmount = coneData.Angle / 360;

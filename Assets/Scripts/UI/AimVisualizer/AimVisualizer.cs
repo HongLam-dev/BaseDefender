@@ -52,9 +52,9 @@ public class AimVisualizer:MonoBehaviour
             rangeCircle.gameObject.SetActive(true);
             rangeCircle.SetRadius(skill.EffectiveRange);
             activeVisualizer = targetSelectVisualizer;
-            if (skill.geometry != null)
+            if (skill.SkillGeometry!= null)
             {
-                switch (skill.geometry.Shape)
+                switch (skill.SkillGeometry.Shape)
                 {
                     case GeometryShape.Line:
                         activeVisualizer = lineVisualier;

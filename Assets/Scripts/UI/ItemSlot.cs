@@ -23,8 +23,8 @@ public class ItemSlot : MonoBehaviour
     public void SetItem(ItemData data, int amount, Color rarityColor)
     {
         this.data = data;
-        icon.sprite = data.icon;
-        icon.enabled = data.icon != null;
+        icon.sprite = data.Icon;
+        icon.enabled = data.Icon != null;
 
         amountTxt.text = amount.ToString();
         amountTxt.gameObject.SetActive(amount > 1);

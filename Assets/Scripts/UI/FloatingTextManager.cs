@@ -25,7 +25,7 @@ public class FloatingTextManager : MonoBehaviour
 
     private void HandleResourceAdded(ItemStack stack)
     {
-        GetText().Initialize(player.transform.position + floatingTextStartPositionOffset, stack.amount.ToString(),Color.green, stack.item.icon);
+        GetText().Initialize(player.transform.position + floatingTextStartPositionOffset, stack.amount.ToString(),Color.green, stack.item.Icon);
     }
 
     FloatingText GetText()

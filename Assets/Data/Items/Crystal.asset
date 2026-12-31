@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   id: resource_crystal
   itemName: Crystal
-  icon: {fileID: 1943237292, guid: 257e87b6a8dc54f45affff0b6bbf1f79, type: 3}
-  description: A mysterious mineral infused with ancient energy. Its power is essential
-    for advanced constructions and magical technologies.
+  Icon: {fileID: 1943237292, guid: 257e87b6a8dc54f45affff0b6bbf1f79, type: 3}
+  description: A mysterious mineral infused with ancient energy. Its power is essential for advanced constructions and magical technologies.
   weight: 3
   basePrice: 0
   rarity: 1
