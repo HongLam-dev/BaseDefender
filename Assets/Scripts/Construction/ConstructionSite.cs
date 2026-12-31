@@ -16,10 +16,6 @@ public class ConstructionSite : MonoBehaviour,IWork
     public event Action OnWorkDone;
     public event Action<int> OnWorkProgress;
 
-    private void Start()
-    {
-        remainingWorkLoad = data.workLoad;
-    }
     public void Work(float deltaTime, IWorker worker)
     {
         timer += deltaTime;
@@ -55,5 +51,11 @@ public class ConstructionSite : MonoBehaviour,IWork
     public bool IsDone()
     {
         return remainingWorkLoad <= 0;
+    }
+
+    public void SetBuilding(BuildingData data)
+    {
+        remainingWorkLoad = data.workLoad;
+        this.data = data;
     }
 }

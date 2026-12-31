@@ -1,11 +1,5 @@
-using System;
-using System.ComponentModel.Design.Serialization;
 using System.Linq;
-using Unity.VisualScripting;
-using UnityEditor.SceneManagement;
 using UnityEngine;
-using static Unity.VectorGraphics.VectorUtils;
-using static UnityEngine.UI.Image;
 
 [CreateAssetMenu( fileName = "NewSkill",
     menuName = "Game/Skills/MeleeAttack"
