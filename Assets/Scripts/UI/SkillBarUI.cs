@@ -39,9 +39,6 @@ public sealed class SkillBarUI : MonoBehaviour
 
     private void BindSkills()
     {
-        if (playerCombat == null || skillSlots == null)
-            return;
-
         skills = playerCombat.Skills;
         skillChangeHandlers = new Action<SkillBase>[skillSlots.Length];
         for (int i = 0; i < skillSlots.Length; i++)
@@ -83,9 +80,6 @@ public sealed class SkillBarUI : MonoBehaviour
 
     private void Update()
     {
-        if (skills == null || skillSlots == null)
-            return;
-
         int count = Mathf.Min(skills.Count, skillSlots.Length);
         for (int i = 0; i < count; i++)
         {

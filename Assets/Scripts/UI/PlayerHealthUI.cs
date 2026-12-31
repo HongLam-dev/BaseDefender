@@ -25,17 +25,13 @@ public sealed class PlayerHealthUI : MonoBehaviour
     {
         if (playerHealth == null && player != null)
             playerHealth = player.GetComponent<Health>();
-        if (playerHealth == null)
-            return;
-
         playerHealth.OnHealthChange += HandleHealthChange;
         UpdateHealthUI();
     }
 
     private void OnDisable()
     {
-        if (playerHealth != null)
-            playerHealth.OnHealthChange -= HandleHealthChange;
+        playerHealth.OnHealthChange -= HandleHealthChange;
         if (healthBarCoroutine != null)
         {
             StopCoroutine(healthBarCoroutine);
@@ -52,20 +48,13 @@ public sealed class PlayerHealthUI : MonoBehaviour
 
     private void UpdateHealthUI()
     {
-        if (playerHealth == null)
-            return;
-
         float targetFill = playerHealth.MaxHealth > 0
             ? (float)playerHealth.CurrentHealth / playerHealth.MaxHealth
             : 0f;
 
-        if (healthFill != null)
             healthFill.fillAmount = targetFill;
-        if (healthText != null)
             healthText.text = $"{playerHealth.CurrentHealth}/{playerHealth.MaxHealth}";
 
-        if (delayedHealthFill == null)
-            return;
         if (healthBarCoroutine != null)
             StopCoroutine(healthBarCoroutine);
         healthBarCoroutine = StartCoroutine(AnimateDelayedHealth(targetFill));
