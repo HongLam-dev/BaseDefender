@@ -15,7 +15,7 @@ public class LineVisualizer : BaseAimShapeVisualizer
 
     public override void Draw(ISkillCaster caster, Vector2 input, SkillBase skillData, Vector3 position)
     {
-        if (skillData.geometry is not LineGeometryData lineData)
+        if (skillData.SkillGeometry is not LineGeometryData lineData)
             return;
 
         Vector3 direction = new Vector3(input.x, 0f, input.y);

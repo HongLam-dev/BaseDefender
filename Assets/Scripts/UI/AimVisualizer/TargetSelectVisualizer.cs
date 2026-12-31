@@ -7,17 +7,19 @@ public class TargetSelectVisualizer : BaseAimShapeVisualizer
 {
     [SerializeField] float checkRange = 2.0f;
 
-    [SerializeField] PlayerUIController uiController;
+    [SerializeField] private TargetUI targetUI;
     public override void Draw(ISkillCaster caster, Vector2 input, SkillBase skillData, Vector3 position)
     {
         Transform selectedTarget = FindNearestTargetInRange(position, checkRange,caster,skillData);
         if(selectedTarget)
         {
-            uiController.SetTargetIndicator(selectedTarget.position);
+            if (targetUI != null)
+                targetUI.SetTargetIndicator(selectedTarget.position);
         }
         else
         {
-            uiController.HideTargetIndicator();
+            if (targetUI != null)
+                targetUI.HideTargetIndicator();
         }
     }
     Transform FindNearestTargetInRange(Vector3 center, float castRadius, ISkillCaster caster, SkillBase skillData)
@@ -62,6 +64,7 @@ public class TargetSelectVisualizer : BaseAimShapeVisualizer
 
     private void OnDisable()
     {
-        uiController.HideTargetIndicator();
+        if (targetUI != null)
+            targetUI.HideTargetIndicator();
     }
 }

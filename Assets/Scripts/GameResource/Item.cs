@@ -26,7 +26,7 @@ public class ItemData : ScriptableObject
 {
     public string id;
     public string itemName;
-    public Sprite icon;
+    public Sprite Icon;
     public string description;
     public int weight=1;
     public int basePrice;

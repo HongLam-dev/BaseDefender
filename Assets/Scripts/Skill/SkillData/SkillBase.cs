@@ -29,7 +29,9 @@ public abstract class SkillBase : ScriptableObject
 
     public abstract SkillOriginMode OriginMode { get; }
     public TargetingType TargetingType = TargetingType.Enemy;
-    public SkillGeometryData geometry;
+    protected SkillGeometryData geometry;
+
+    public SkillGeometryData SkillGeometry => geometry;
     public bool CanInterupt => canInterupt;
     public abstract float EffectiveRange { get; }
 

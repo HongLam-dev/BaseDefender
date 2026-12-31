@@ -28,7 +28,7 @@ public class NPCStatUIManager : MonoBehaviour
 
     private void Start()
     {
-        foreach (Health health in FindObjectsByType<Health>(FindObjectsInactive.Include,FindObjectsSortMode.None))
+        foreach (Health health in FindObjectsByType<Health>(FindObjectsInactive.Include))
         {
             if (!health.CompareTag("Player"))
                 RegisterHealth(health);

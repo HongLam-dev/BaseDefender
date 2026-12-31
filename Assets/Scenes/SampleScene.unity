@@ -1388,7 +1388,7 @@ GameObject:
   - component: {fileID: 97817162}
   - component: {fileID: 97817161}
   m_Layer: 5
-  m_Name: WoodTxt
+  m_Name: Resource1Txt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3489,7 +3489,7 @@ GameObject:
   - component: {fileID: 349688073}
   - component: {fileID: 349688072}
   m_Layer: 5
-  m_Name: SoulTxt
+  m_Name: Resource4Txt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9461,7 +9461,7 @@ GameObject:
   - component: {fileID: 1038206341}
   - component: {fileID: 1038206340}
   m_Layer: 5
-  m_Name: StoneTxt
+  m_Name: Resource2Txt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -12020,7 +12020,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   baseSprite: {fileID: 0}
   checkRange: 2
-  uiController: {fileID: 1569673530}
+  targetUI: {fileID: 1569673532}
 --- !u!1 &1288736211
 GameObject:
   m_ObjectHideFlags: 0
@@ -12818,7 +12818,7 @@ GameObject:
   - component: {fileID: 1345580199}
   - component: {fileID: 1345580198}
   m_Layer: 5
-  m_Name: CrystalTxt
+  m_Name: Resource3Txt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14986,8 +14986,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1569673529}
-  - component: {fileID: 1569673530}
   - component: {fileID: 1569673531}
+  - component: {fileID: 1569673535}
+  - component: {fileID: 1569673534}
+  - component: {fileID: 1569673533}
+  - component: {fileID: 1569673532}
   m_Layer: 5
   m_Name: PlayerUI
   m_TagString: Untagged
@@ -15019,43 +15022,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1569673530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1569673528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0ccc9854f8d6fcc43b2eaaa147e46f9a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerUIController
-  skillSlots:
-  - {fileID: 1367700919}
-  - {fileID: 1482512348}
-  - {fileID: 2093596543}
-  player: {fileID: 167296828368339931}
-  woodText: {fileID: 97817161}
-  stoneText: {fileID: 1038206340}
-  crystalText: {fileID: 1345580198}
-  soulText: {fileID: 349688072}
-  workDetailIcon: {fileID: 1874555763}
-  workDetailTxt: {fileID: 807860753}
-  workProgressFill: {fileID: 579968399}
-  workButton: {fileID: 1139222939}
-  lumberingIcon: {fileID: -1155609327, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
-  buildingIcon: {fileID: -994006342, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
-  miningIcon: {fileID: 462114895, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
-  workButtonIcon: {fileID: 1139222940}
-  targetIndicatorOffset: {x: 0, y: 5, z: 0}
-  targetIndicator: {fileID: 1380510995}
-  playerInventory: {fileID: 5028013892826100976}
-  healthFill: {fileID: 1290066719}
-  healthText: {fileID: 1839157755}
-  delayedHealthFill: {fileID: 46535088}
-  catchUpSpeed: 0.5
-  floatingTextManager: {fileID: 265586921}
 --- !u!114 &1569673531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15078,6 +15044,96 @@ MonoBehaviour:
   graphicRaycaster: {fileID: 543840638}
   eventSystem: {fileID: 58799522}
   cancelButton: {fileID: 20491448}
+--- !u!114 &1569673532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569673528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37e471997958ef4479a872770a85f347, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetUI
+  player: {fileID: 167296828368339931}
+  workDetailIcon: {fileID: 1874555763}
+  workDetailTxt: {fileID: 807860753}
+  workProgressFill: {fileID: 579968399}
+  workButton: {fileID: 1139222939}
+  lumberingIcon: {fileID: -1155609327, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
+  buildingIcon: {fileID: -994006342, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
+  miningIcon: {fileID: 462114895, guid: 5d3668581b4344544b244dcb9c85cab1, type: 3}
+  workButtonIcon: {fileID: 1139222940}
+  targetIndicatorOffset: {x: 0, y: 5, z: 0}
+  targetIndicator: {fileID: 1380510995}
+--- !u!114 &1569673533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569673528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72e4d51987fa4a347ba78b5a0c26f23e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceHUD
+  itemDatabase: {fileID: 11400000, guid: cecdb549d02137740a50a7c65a9d2f6c, type: 2}
+  resourceEntries:
+  - label: {fileID: 97817161}
+    resourceId: resource_wood
+    icon: {fileID: 155285923}
+  - label: {fileID: 1038206340}
+    resourceId: resource_stone
+    icon: {fileID: 280806160}
+  - label: {fileID: 1345580198}
+    resourceId: resource_crystal
+    icon: {fileID: 752330205}
+  - label: {fileID: 349688072}
+    resourceId: resource_soul
+    icon: {fileID: 511530235}
+  player: {fileID: 167296828368339931}
+  playerInventory: {fileID: 5028013892826100976}
+  woodText: {fileID: 97817161}
+  stoneText: {fileID: 1038206340}
+  crystalText: {fileID: 1345580198}
+  soulText: {fileID: 349688072}
+--- !u!114 &1569673534
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569673528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c89927135bd8d04190d0df2edc98079, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SkillBarUI
+  skillSlots:
+  - {fileID: 1367700919}
+  - {fileID: 1482512348}
+  - {fileID: 2093596543}
+  player: {fileID: 167296828368339931}
+--- !u!114 &1569673535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569673528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb793dc79d99d3448b37f22c73187fc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthUI
+  player: {fileID: 167296828368339931}
+  healthFill: {fileID: 1290066719}
+  healthText: {fileID: 1839157755}
+  delayedHealthFill: {fileID: 46535088}
+  catchUpSpeed: 0.5
+  floatingTextManager: {fileID: 265586921}
 --- !u!1 &1571027636
 GameObject:
   m_ObjectHideFlags: 0

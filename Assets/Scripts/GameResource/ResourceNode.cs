@@ -54,7 +54,7 @@ public class ResourceNode : MonoBehaviour, IWork
 
    public WorkInfo GetWorkInfo()
     {
-        return new WorkInfo(startAmount,remainingResource, workType, transform.position,resourceItem.icon);
+        return new WorkInfo(startAmount,remainingResource, workType, transform.position,resourceItem.Icon);
     }
 
     public bool IsDone()
