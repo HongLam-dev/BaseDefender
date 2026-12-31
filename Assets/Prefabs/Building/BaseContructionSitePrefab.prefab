@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 6329358861220002833}
   - component: {fileID: 1899546308685053927}
   - component: {fileID: 5451757461262717730}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: BaseContructionSitePrefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}

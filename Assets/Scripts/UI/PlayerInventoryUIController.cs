@@ -60,13 +60,13 @@ public class PlayerInventoryUIController : MonoBehaviour
 
     private void OnEnable()
     {
-        playerInventory.OnResourceAdded += Refresh;
-        Refresh(null);
+        playerInventory.OnResourcesChanged += Refresh;
+        Refresh();
     }
 
     private void OnDisable()
     {
-        playerInventory.OnResourceAdded -= Refresh;
+        playerInventory.OnResourcesChanged -= Refresh;
         equipButton.onClick.RemoveListener(EquipSelectedItem);
     }
 
@@ -163,7 +163,7 @@ public class PlayerInventoryUIController : MonoBehaviour
         };
     }
 
-    private void Refresh(ItemStack addedStack)
+    private void Refresh()
     {
         selectedItemPanel.gameObject.SetActive(false);
         for (int i = 0; i < playerInventory.AllItems.Count(); i++)
