@@ -57,7 +57,7 @@ public sealed class TargetUI : MonoBehaviour
             info.position,
             info.icon,
             GetInteractionIcon(info.type),
-            info.originalWorload,
+            info.originalWorkload,
             info.remainingWorkload);
     }
 
